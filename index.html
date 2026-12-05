@@ -427,6 +427,23 @@
       padding: 22px 22px 20px; border-radius: var(--radius);
       border: 1px dashed var(--line-2); background: transparent;
     }
+    .wip-shot {
+      position: relative; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; margin-bottom: 16px;
+      border: 1px solid var(--line-2);
+      /* Fallback if the image is missing: blueprint grid */
+      background:
+        linear-gradient(to right, rgba(0, 201, 167, .08) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(to bottom, rgba(0, 201, 167, .08) 1px, transparent 1px) 0 0 / 24px 24px,
+        radial-gradient(circle at 30% 30%, #16303a, #0d131b 70%);
+    }
+    .wip-shot-tag {
+      position: absolute; left: 8px; top: 8px; z-index: 1;
+      font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: .04em;
+      padding: 3px 7px; border-radius: 3px; background: rgba(11, 15, 21, .85); color: var(--text-2);
+      border: 1px solid var(--line-2);
+    }
+    .wip-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wip-shot img.is-missing { display: none; }
     .wip-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .wip h4 { font-family: var(--f-display); font-size: 22px; font-weight: 600; color: var(--text); }
     .pill { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid; }
@@ -636,7 +653,7 @@
       .window, .case { box-shadow: none; }
       .case, .sys, .cert, .wip, .skill-group, .code-row .window { break-inside: avoid; }
       .case-media { position: static; }
-      .shot { display: none; }
+      .shot, .wip-shot { display: none; }
       pre { background: #fff; color: #000; white-space: pre-wrap; }
       pre span { color: inherit !important; }
       .contact-card { background: #fff; }
@@ -791,7 +808,7 @@
             <div class="shot" data-title="Endless Runner">
               <span class="shot-badge">WebGL · Playable</span>
               <img src="endless_runner_cover.png" width="1280" height="800" loading="lazy" decoding="async"
-                   alt="Endless Runner cover art: a 2D arcade runner game made in Unity">
+                   alt="Endless Runner cover art, not a gameplay screenshot: a cartoon caveman running through a dark cave, collecting gold coins and jumping stone blocks">
             </div>
             <a class="btn btn-primary" href="https://winterap.itch.io/endless-runner-2d-arcade-game" target="_blank" rel="noopener noreferrer"
                aria-label="Play Endless Runner on itch.io (opens in a new tab)">
@@ -867,6 +884,11 @@
         </div>
         <div class="wip-grid">
           <article class="wip reveal" aria-labelledby="cw-title">
+            <div class="wip-shot">
+              <span class="wip-shot-tag">Concept art · not gameplay</span>
+              <img src="coldway_cover.png" width="1280" height="800" loading="lazy" decoding="async"
+                   alt="ColdWay concept art, not a gameplay screenshot: a lone figure on a snowy path through pines in a blizzard">
+            </div>
             <div class="wip-top">
               <h4 id="cw-title">ColdWay</h4>
               <span class="pill dev">In development</span>
@@ -877,6 +899,11 @@
             </ul>
           </article>
           <article class="wip reveal" aria-labelledby="ptz-title">
+            <div class="wip-shot">
+              <span class="wip-shot-tag">Concept sketch · not gameplay</span>
+              <img src="protectthezone_cover.png" width="1280" height="800" loading="lazy" decoding="async"
+                   alt="ProtectTheZone early concept sketch, not a gameplay screenshot: a top-down blueprint map with a target zone, guard vision cones and a stealth route">
+            </div>
             <div class="wip-top">
               <h4 id="ptz-title">ProtectTheZone</h4>
               <span class="pill design">Design phase</span>
@@ -1132,7 +1159,7 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- Cover image fallback: hide broken images so the CSS placeholder shows ---------- */
-    document.querySelectorAll('.shot img').forEach(function (img) {
+    document.querySelectorAll('.shot img, .wip-shot img').forEach(function (img) {
       function fail() { img.classList.add('is-missing'); }
       if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fail();
       img.addEventListener('error', fail);
