@@ -397,6 +397,13 @@
     }
     .case-media .btn { width: 100%; margin-top: 14px; }
     .play-note { margin-top: 8px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-align: center; }
+    [hidden] { display: none !important; }
+    .shot svg { position: relative; display: block; width: 100%; height: 100%; }
+    .case-note {
+      margin-top: 16px; padding: 12px 14px; font-size: 14.5px; color: var(--text-2);
+      border-left: 2px solid var(--amber); background: var(--amber-soft); border-radius: 0 4px 4px 0;
+    }
+    .case-note strong { color: var(--text); }
 
     .case-kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
     .case h3 { font-size: clamp(28px, 3.2vw, 38px); font-weight: 700; margin-top: 8px; }
@@ -451,6 +458,11 @@
     .pill.design { color: var(--coral); border-color: rgba(255, 149, 133, .45); background: rgba(255, 149, 133, .08); }
     .wip p { margin-top: 10px; font-size: 15px; }
     .wip .tags { margin-top: 14px; }
+    /* One in-development card: image on the left, text on the right */
+    .wip-grid.is-single { grid-template-columns: minmax(0, 1fr); }
+    .wip-grid.is-single .wip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 28px; align-content: start; }
+    .wip-grid.is-single .wip > * { grid-column: 2; }
+    .wip-grid.is-single .wip > .wip-shot { grid-column: 1; grid-row: 1 / span 3; margin-bottom: 0; align-self: start; }
 
     /* ============================================================
        Gameplay systems
@@ -608,6 +620,8 @@
     }
     @media (max-width: 760px) {
       .wip-grid, .systems { grid-template-columns: 1fr; }
+      .wip-grid.is-single .wip { display: block; }
+      .wip-grid.is-single .wip > .wip-shot { margin-bottom: 16px; }
       .skills-grid { grid-template-columns: 1fr; }
       .meta { grid-template-columns: 1fr 1fr; }
       .meta > div:last-child { grid-column: 1 / -1; }
@@ -787,6 +801,7 @@
               <dt>Published</dt><dd>2 WebGL games on itch.io</dd>
               <dt>Education</dt><dd>Game Design graduate</dd>
               <dt>Training</dt><dd>4 certificates, incl. Unity Junior Programmer</dd>
+              <dt>In progress</dt><dd>ProtectTheZone, a solo first-person defense game</dd>
             </dl>
           </aside>
         </div>
@@ -798,8 +813,8 @@
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow"><span class="idx">02</span> Projects</span>
-          <h2 id="projects-title">Playable games, built solo</h2>
-          <p>Two games you can play in the browser right now. I designed, programmed, built and published each one myself.</p>
+          <h2 id="projects-title">Games, built solo</h2>
+          <p>Two games you can play in the browser right now, plus a third solo project that is nearly finished. I designed and programmed each one myself.</p>
         </div>
 
         <!-- Case study: Endless Runner -->
@@ -877,12 +892,115 @@
           </div>
         </article>
 
+        <!-- Case study: ProtectTheZone (personal, non-commercial project)
+             TRAILER: when the YouTube link is ready, put it in the href of #ptzTrailer below and delete its `hidden` attribute.
+             SCREENSHOT: to use a real gameplay screenshot as the cover, replace the <svg> inside .shot with
+             <img src="ptz_shot_1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="describe the shot">
+             and change the badge text to e.g. "Gameplay". -->
+        <article class="case reveal" id="protectthezone" style="scroll-margin-top: calc(var(--header-h) + 16px)" aria-labelledby="ptz-title">
+          <div class="case-media">
+            <div class="shot" data-title="ProtectTheZone">
+              <span class="shot-badge">Key art · not gameplay</span>
+              <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img"
+                   aria-label="Concept illustration, not gameplay: a flashlight beam at night picks out three zombie silhouettes, more zombies lurk unseen in the dark on both sides, two generators glow amber on the horizon, and a faint dashed outline of the player, the Echo, stands beside the beam.">
+                <defs>
+                  <linearGradient id="ptzSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#070a0f"/><stop offset="1" stop-color="#121b26"/>
+                  </linearGradient>
+                  <linearGradient id="ptzBeam" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#3fe3c6" stop-opacity=".42"/><stop offset="1" stop-color="#3fe3c6" stop-opacity=".07"/>
+                  </linearGradient>
+                  <radialGradient id="ptzGlow">
+                    <stop offset="0" stop-color="#f5a623" stop-opacity=".75"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="ptzVig" cx=".5" cy=".55" r=".75">
+                    <stop offset=".55" stop-color="#05080c" stop-opacity="0"/><stop offset="1" stop-color="#05080c" stop-opacity=".75"/>
+                  </radialGradient>
+                  <symbol id="ptzZed" viewBox="-4 0 48 100">
+                    <circle cx="20" cy="11" r="9"/>
+                    <path d="M11 24h18l2 40h-7v34h-8V64H9z"/>
+                    <path d="M11 26 -5 36l2 6 16-8z"/>
+                    <path d="M29 26 45 36l-2 6-16-8z"/>
+                  </symbol>
+                  <symbol id="ptzMan" viewBox="0 0 40 100">
+                    <circle cx="20" cy="11" r="9"/>
+                    <path d="M9 24H31L34 58H28V98H21V64H19V98H12V58H6Z"/>
+                  </symbol>
+                </defs>
+                <rect width="640" height="400" fill="url(#ptzSky)"/>
+                <rect y="200" width="640" height="200" fill="#080c11"/>
+                <rect y="199" width="640" height="1.5" fill="#1b2633"/>
+                <g stroke="#15202b" stroke-width="1" fill="none">
+                  <path d="M320 200 0 400M320 200 120 400M320 200 240 400M320 200 400 400M320 200 520 400M320 200 640 400"/>
+                  <path d="M0 232H640M0 270H640M0 322H640"/>
+                </g>
+                <circle cx="123" cy="186" r="48" fill="url(#ptzGlow)"/>
+                <rect x="110" y="174" width="26" height="22" fill="#18212d" stroke="#f5a623" stroke-width="1.5"/>
+                <rect x="116" y="180" width="14" height="4" fill="#f5a623"/>
+                <circle cx="517" cy="186" r="48" fill="url(#ptzGlow)"/>
+                <rect x="504" y="174" width="26" height="22" fill="#18212d" stroke="#f5a623" stroke-width="1.5"/>
+                <rect x="510" y="180" width="14" height="4" fill="#f5a623"/>
+                <g fill="#0b1017">
+                  <use href="#ptzZed" x="30" y="203" width="19.2" height="40"/>
+                  <use href="#ptzZed" x="40" y="250" width="46" height="96"/>
+                  <use href="#ptzZed" x="585" y="200" width="18.2" height="38"/>
+                  <use href="#ptzZed" x="548" y="262" width="42.2" height="88"/>
+                </g>
+                <g fill="#ff9585">
+                  <circle cx="38" cy="207" r="1"/><circle cx="41.2" cy="207" r="1"/>
+                  <circle cx="59.2" cy="260" r="1.6"/><circle cx="66.9" cy="260" r="1.6"/>
+                  <circle cx="592.6" cy="204" r="1"/><circle cx="595.6" cy="204" r="1"/>
+                  <circle cx="565.6" cy="271.2" r="1.6"/><circle cx="572.6" cy="271.2" r="1.6"/>
+                </g>
+                <polygon points="296,400 344,400 560,196 80,196" fill="url(#ptzBeam)"/>
+                <g fill="#202e3c" stroke="#3fe3c6" stroke-opacity=".55" stroke-width="1.2">
+                  <use href="#ptzZed" x="292" y="202" width="17.3" height="36"/>
+                  <use href="#ptzZed" x="236" y="208" width="30.7" height="64"/>
+                  <use href="#ptzZed" x="346" y="236" width="50" height="104"/>
+                </g>
+                <use href="#ptzMan" x="440" y="252" width="40" height="100" fill="#00c9a7" fill-opacity=".10" stroke="#00c9a7" stroke-opacity=".8" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <rect width="640" height="400" fill="url(#ptzVig)"/>
+              </svg>
+            </div>
+            <a class="btn btn-primary" id="ptzTrailer" href="" target="_blank" rel="noopener noreferrer" hidden
+               aria-label="Watch the ProtectTheZone trailer on YouTube (opens in a new tab)">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+              Watch the trailer
+            </a>
+            <a class="btn btn-ghost" href="mailto:sabanulkuseven56@gmail.com?subject=ProtectTheZone%20playtest">Request a playtest</a>
+            <p class="play-note">Not yet released · personal project</p>
+          </div>
+          <div class="case-body">
+            <p class="case-kicker">3D · First-person · In final polish</p>
+            <h3 id="ptz-title">ProtectTheZone</h3>
+            <p class="case-lede">A first-person zombie defense game built solo in Unity. You hold two generators through waves of zombies, and survival depends on awareness more than reflexes: darkness hides the enemy, your flashlight finds it, and an Echo of your previous-wave self fights beside you.</p>
+            <p class="case-note"><strong>Personal project.</strong> A non-commercial hobby game that I am building as a portfolio piece. It is not for sale.</p>
+            <dl class="meta">
+              <div><dt>Role</dt><dd>Solo developer</dd></div>
+              <div><dt>Stack</dt><dd>Unity · C#</dd></div>
+              <div><dt>Languages</dt><dd>Turkish · English</dd></div>
+            </dl>
+            <h4>Gameplay</h4>
+            <ul class="highlights">
+              <li><strong>Awareness over reflex:</strong> darkness hides the zombies and your flashlight finds them, so reading light, distance and timing matters more than fast reactions.</li>
+              <li><strong>Five weapons,</strong> including a grenade that damages zombies. Cook it too close and the blast hits you too.</li>
+              <li><strong>The Echo:</strong> the you from the previous wave fights at your side. You are not alone, but nobody else is coming.</li>
+              <li><strong>Two chapters and two generators:</strong> the goal is to keep the last generator standing.</li>
+              <li><strong>Bilingual:</strong> playable in Turkish (main language) and English.</li>
+              <li><strong>Status:</strong> mostly complete. I am polishing the remaining rough edges and looking for playtest feedback.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li class="tag is-core">Unity</li><li class="tag is-core">C#</li><li class="tag">3D</li><li class="tag">First-person</li><li class="tag">Defense</li>
+            </ul>
+          </div>
+        </article>
+
         <!-- In development -->
         <div class="wip-head reveal">
           <h3>In development</h3>
-          <p>Current Unity / C# projects, not yet released</p>
+          <p>A Unity / C# project that is not yet released</p>
         </div>
-        <div class="wip-grid">
+        <div class="wip-grid is-single">
           <article class="wip reveal" aria-labelledby="cw-title">
             <div class="wip-shot">
               <span class="wip-shot-tag">Concept art · not gameplay</span>
@@ -896,21 +1014,6 @@
             <p>A 3D survival game in active development, built solo in Unity with C#. Players navigate a hostile environment, managing resources and threats to stay alive.</p>
             <ul class="tags" aria-label="Technologies">
               <li class="tag">Unity</li><li class="tag">C#</li><li class="tag">3D</li><li class="tag">Survival</li>
-            </ul>
-          </article>
-          <article class="wip reveal" aria-labelledby="ptz-title">
-            <div class="wip-shot">
-              <span class="wip-shot-tag">Concept sketch · not gameplay</span>
-              <img src="protectthezone_cover.png" width="1280" height="800" loading="lazy" decoding="async"
-                   alt="ProtectTheZone early concept sketch, not a gameplay screenshot: a top-down blueprint map with a target zone, guard vision cones and a stealth route">
-            </div>
-            <div class="wip-top">
-              <h4 id="ptz-title">ProtectTheZone</h4>
-              <span class="pill design">Design phase</span>
-            </div>
-            <p>A 3D tactical game in the design phase, planned for Unity and C#. Players use stealth mechanics and strategic decision-making to complete objectives.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li class="tag">Unity</li><li class="tag">C#</li><li class="tag">3D</li><li class="tag">Tactical</li>
             </ul>
           </article>
         </div>
