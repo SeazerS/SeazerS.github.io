@@ -814,28 +814,34 @@
         <div class="section-head reveal">
           <span class="eyebrow"><span class="idx">02</span> Projects</span>
           <h2 id="projects-title">Games, built solo</h2>
-          <p>Two games you can play in the browser right now, plus a third solo project that is nearly finished. I designed and programmed each one myself.</p>
+          <p>Two browser games built solo (one is being updated right now), plus a third solo project that is nearly finished. I designed and programmed each one myself.</p>
         </div>
 
-        <!-- Case study: Endless Runner -->
+        <!-- Case study: Endless Runner
+             UPDATE MODE (temporary). To make it playable again:
+             1. badge text back to "WebGL · Playable"
+             2. delete `hidden` on the Play button
+             3. play-note back to "Runs in the browser on itch.io"
+             4. kicker back to "2D · Arcade · Published" and delete the .case-note paragraph -->
         <article class="case reveal" aria-labelledby="er-title">
           <div class="case-media">
             <div class="shot" data-title="Endless Runner">
-              <span class="shot-badge">WebGL · Playable</span>
+              <span class="shot-badge">WebGL · Update in progress</span>
               <img src="endless_runner_cover.png" width="1280" height="800" loading="lazy" decoding="async"
                    alt="Endless Runner cover art, an illustration rather than a gameplay screenshot: a cartoon caveman carrying a stone axe runs across a stone-brick path at dusk inside a glowing orange power-up ring, collecting gold coins, with palm trees, purple mountains and a smoking volcano behind him">
             </div>
-            <a class="btn btn-primary" href="https://winterap.itch.io/endless-runner-2d-arcade-game" target="_blank" rel="noopener noreferrer"
+            <a class="btn btn-primary" href="https://winterap.itch.io/endless-runner-2d-arcade-game" target="_blank" rel="noopener noreferrer" hidden
                aria-label="Play Endless Runner on itch.io (opens in a new tab)">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
               Play Endless Runner
             </a>
-            <p class="play-note">Runs in the browser on itch.io</p>
+            <p class="play-note">Play link returns with the updated build</p>
           </div>
           <div class="case-body">
-            <p class="case-kicker">2D · Arcade · Published</p>
+            <p class="case-kicker">2D · Arcade · Update in progress</p>
             <h3 id="er-title">Endless Runner</h3>
             <p class="case-lede">A 2D arcade runner built solo in Unity. An endless runner spawns obstacles and environment pieces without end, so I built the spawning on a custom object pooling system and wrote the physics and scoring from scratch.</p>
+            <p class="case-note"><strong>Being updated.</strong> A new build is on the way and the play link is paused until it is live.</p>
             <dl class="meta">
               <div><dt>Role</dt><dd>Solo developer</dd></div>
               <div><dt>Stack</dt><dd>Unity · C#</dd></div>
