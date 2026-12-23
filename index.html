@@ -451,7 +451,8 @@
     }
     .case .tags { margin-top: 22px; }
 
-    /* Group headings inside Projects (published games, in development) */
+    /* Group headings inside Projects. The .wip-* styles below are for an in-development card;
+       none is on the page right now, they are kept so one can be added back with HTML only. */
     .wip-head, .group-head { display: flex; align-items: baseline; gap: 14px; margin: clamp(48px, 6vw, 72px) 0 18px; }
     .wip-head h3, .group-head h3 { font-size: 22px; font-weight: 600; }
     .wip-head p, .group-head p { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); }
@@ -648,6 +649,8 @@
     .code-row .window { display: flex; flex-direction: column; }
     .code-row pre { flex: 1; }
     .window-bar .label-sketch { color: var(--amber); font-weight: 600; }
+    .window-bar .label-source { color: var(--accent); font-weight: 600; }
+    .ptz-code-text code { font-family: var(--f-mono); font-size: .92em; color: var(--text); }
     /* Syntax colours (static spans, added at build time) */
     .c-com { color: #8396ac; font-style: italic; }
     .c-kw { color: #ff9cc0; }
@@ -1214,40 +1217,51 @@
             <h4>Under the hood</h4>
             <div class="ptz-code">
               <div class="ptz-code-text">
-                <h5>Day/night atmosphere</h5>
-                <p>The atmosphere runs on one clock: the sun's angle, colour and intensity, the fog and the ambient light all follow the time of day, so the zone shifts from day into night in one smooth pass.</p>
-                <p class="code-note">Simplified sketch of the pattern, written for this page. It is not an excerpt from the project source.</p>
+                <h5>Night difficulty and atmosphere</h5>
+                <p>How the day/night system plugs into the game. Zombies that spawn at night are tougher: at full night up to 10% faster and 15% sturdier, with bosses left out. The lights hang off the generators and go dark as the defense falls, and two directors run the night lighting and the ambient details (ash, moths, breath, a search helicopter, distant gunfire, gusts of wind).</p>
+                <p class="code-note">Excerpt from the game's GameManager.cs. Lines in between are left out (<code>// ...</code>) and the comments are the original Turkish ones.</p>
               </div>
               <figure class="window">
                 <figcaption class="window-bar">
-                  <span><span class="label-sketch">Pattern sketch:</span> day/night cycle</span>
+                  <span><span class="label-source">From ProtectTheZone:</span> GameManager.cs</span>
                   <span>C#</span>
                 </figcaption>
-<pre tabindex="0" aria-label="Pattern sketch: day/night cycle in Unity C#"><code class="language-csharp"><span class="c-com">// Pattern sketch (illustrative, not project source)</span>
-<span class="c-kw">using</span> <span class="c-ty">UnityEngine</span>;
+<pre tabindex="0" aria-label="Excerpt from ProtectTheZone, GameManager.cs: night difficulty and atmosphere setup"><code class="language-csharp">[<span class="c-attr">Header</span>(<span class="c-str">"Gece Zorlugu"</span>)]
+[<span class="c-attr">Tooltip</span>(<span class="c-str">"Bos birakilirsa sahnede otomatik bulunur."</span>)]
+<span class="c-kw">public</span> <span class="c-ty">GeceGunduzSistemi</span> gunSistemi;
+[<span class="c-attr">Tooltip</span>(<span class="c-str">"Tam gece spawn olan zombinin hiz carpani (gunduz 1). Bossa uygulanmaz."</span>)]
+<span class="c-kw">public</span> <span class="c-kw">float</span> geceHizCarpani = <span class="c-num">1.10f</span>;
+[<span class="c-attr">Tooltip</span>(<span class="c-str">"Tam gece spawn olan zombinin can carpani (gunduz 1). Bossa uygulanmaz."</span>)]
+<span class="c-kw">public</span> <span class="c-kw">float</span> geceCanCarpani = <span class="c-num">1.15f</span>;
 
-<span class="c-kw">public</span> <span class="c-kw">class</span> <span class="c-ty">DayNightCycle</span> : <span class="c-ty">MonoBehaviour</span>
+<span class="c-kw">void</span> <span class="c-ty">Start</span>()
 {
-    [<span class="c-attr">SerializeField</span>] <span class="c-kw">private</span> <span class="c-ty">Light</span> sun;
-    [<span class="c-attr">SerializeField</span>] <span class="c-kw">private</span> <span class="c-kw">float</span> dayLength = <span class="c-num">240f</span>;   <span class="c-com">// seconds per full cycle</span>
-    [<span class="c-attr">SerializeField</span>] <span class="c-kw">private</span> <span class="c-ty">Gradient</span> sunColor;
-    [<span class="c-attr">SerializeField</span>] <span class="c-kw">private</span> <span class="c-ty">AnimationCurve</span> sunIntensity;
-    [<span class="c-attr">SerializeField</span>] <span class="c-kw">private</span> <span class="c-ty">Gradient</span> fogColor;
+    <span class="c-com">// ...</span>
+    <span class="c-kw">if</span> (gunSistemi == <span class="c-kw">null</span>) gunSistemi = <span class="c-ty">FindObjectOfType</span>&lt;<span class="c-ty">GeceGunduzSistemi</span>&gt;();
+    <span class="c-com">// ...</span>
+    <span class="c-com">// lambalar / projektörler jeneratöre bağlı: savunma düştükçe sönerler</span>
+    <span class="c-ty">ElektrikSebekesi</span>.<span class="c-ty">Kur</span>(this);
+    <span class="c-com">// gece ışığının yönetmeni: ortam / pozlama / lamba gücü (24.11)</span>
+    <span class="c-ty">IsikYonetmeni</span>.<span class="c-ty">Kur</span>(this);
+    <span class="c-com">// gecenin canlı ayrıntıları: kül, güveler, nefes, arama helikopteri, ufuk çatışması, rüzgâr hamlesi (25.11)</span>
+    <span class="c-ty">OrtamYonetmeni</span>.<span class="c-ty">Kur</span>(this);
+    <span class="c-com">// ...</span>
+}
 
-    [<span class="c-attr">Range</span>(<span class="c-num">0f</span>, <span class="c-num">1f</span>)] <span class="c-kw">public</span> <span class="c-kw">float</span> timeOfDay = <span class="c-num">0.3f</span>;     <span class="c-com">// 0 = midnight, 0.5 = noon</span>
-
-    <span class="c-kw">private</span> <span class="c-kw">void</span> <span class="c-ty">Update</span>()
-    {
-        timeOfDay = (timeOfDay + <span class="c-ty">Time</span>.deltaTime / dayLength) % <span class="c-num">1f</span>;
-
-        <span class="c-com">// One clock drives everything: -90° at midnight, 90° at noon</span>
-        sun.transform.rotation = <span class="c-ty">Quaternion</span>.<span class="c-ty">Euler</span>(timeOfDay * <span class="c-num">360f</span> - <span class="c-num">90f</span>, <span class="c-num">170f</span>, <span class="c-num">0f</span>);
-        sun.color = sunColor.<span class="c-ty">Evaluate</span>(timeOfDay);
-        sun.intensity = sunIntensity.<span class="c-ty">Evaluate</span>(timeOfDay);
-
-        <span class="c-ty">RenderSettings</span>.fogColor = fogColor.<span class="c-ty">Evaluate</span>(timeOfDay);
-        <span class="c-ty">RenderSettings</span>.ambientIntensity = <span class="c-ty">Mathf</span>.<span class="c-ty">Lerp</span>(<span class="c-num">0.15f</span>, <span class="c-num">1f</span>, sun.intensity);
-    }
+<span class="c-com">// gece doğan zombi biraz daha güçlü, bossa uygulanmıyor; zorluk çarpanları hepsine</span>
+<span class="c-kw">void</span> <span class="c-ty">DusmanOlustur</span>(<span class="c-ty">GameObject</span> prefab)
+{
+    <span class="c-kw">bool</span> boss = prefab == currentStage.bossPrefab;
+    <span class="c-com">// ...</span>
+    <span class="c-ty">Zorluk</span>.<span class="c-ty">Ayar</span> z = <span class="c-ty">Zorluk</span>.<span class="c-ty">Simdiki</span>;
+    <span class="c-kw">float</span> gece = gunSistemi != <span class="c-kw">null</span> ? gunSistemi.<span class="c-ty">ZombiGecesi</span> : <span class="c-num">0f</span>;
+    <span class="c-kw">float</span> can = boss ? currentStage.bossCanCarpani * z.bossCan
+                     : currentStage.canCarpani * z.can * <span class="c-ty">Mathf</span>.<span class="c-ty">Lerp</span>(<span class="c-num">1f</span>, geceCanCarpani, gece);
+    <span class="c-kw">float</span> hiz = (boss ? currentStage.hizCarpani
+                      : currentStage.hizCarpani * <span class="c-ty">Mathf</span>.<span class="c-ty">Lerp</span>(<span class="c-num">1f</span>, geceHizCarpani, gece)) * z.hiz;
+    <span class="c-kw">float</span> hasar = (boss ? currentStage.bossHasarCarpani : currentStage.hasarCarpani) * z.hasar * savunmaHasarCarpani;
+    dusman.<span class="c-ty">ZorlukAyarla</span>(can, hiz, hasar);
+    <span class="c-com">// ...</span>
 }</code></pre>
               </figure>
             </div>
@@ -1350,28 +1364,6 @@
 
         </div>
 
-        <!-- In development -->
-        <div class="wip-head reveal">
-          <h3>In development</h3>
-          <p>A Unity / C# project that is not yet released</p>
-        </div>
-        <div class="wip-grid is-single">
-          <article class="wip reveal" aria-labelledby="cw-title">
-            <div class="wip-shot">
-              <span class="wip-shot-tag">Concept art · not gameplay</span>
-              <img src="coldway_cover.png" width="1280" height="800" loading="lazy" decoding="async"
-                   alt="ColdWay concept art, not a gameplay screenshot: a lone figure on a snowy path through pines in a blizzard">
-            </div>
-            <div class="wip-top">
-              <h4 id="cw-title">ColdWay</h4>
-              <span class="pill dev">In development</span>
-            </div>
-            <p>A 3D survival game in active development, built solo in Unity with C#. Players navigate a hostile environment, managing resources and threats to stay alive.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li class="tag">Unity</li><li class="tag">C#</li><li class="tag">3D</li><li class="tag">Survival</li>
-            </ul>
-          </article>
-        </div>
       </div>
     </section>
 
