@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Şaban Ülküseven — Unity Developer &amp; Gameplay Programmer (C#)</title>
-  <meta name="description" content="Şaban Ülküseven — Unity Developer &amp; Gameplay Programmer | C#. Game Design graduate who builds gameplay systems in C# (object pooling, interaction systems, game physics, scoring). Two playable Unity WebGL games built solo and published on itch.io.">
+  <meta name="description" content="Şaban Ülküseven — Unity Developer &amp; Gameplay Programmer | C#. Game Design graduate who builds gameplay systems in C# (object pooling, interaction systems, game physics, scoring). Three games built solo and published on itch.io, including ProtectTheZone, a first-person zombie defense game.">
   <meta name="author" content="Şaban Ülküseven">
   <meta name="theme-color" content="#0b0f15">
   <meta name="color-scheme" content="dark">
@@ -568,7 +568,7 @@
       margin-top: 28px; font-family: var(--f-mono); font-size: 12.5px; font-weight: 600;
       letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
     }
-    .pillars { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pillars { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .pillar { padding: 4px 24px 4px 0; }
     .pillar + .pillar { padding-left: 24px; border-left: 1px solid var(--line-2); }
     .pillar svg { display: block; width: 28px; height: 28px; color: var(--accent); }
@@ -648,9 +648,10 @@
     pre:focus-visible { outline-offset: -3px; }
     .code-row .window { display: flex; flex-direction: column; }
     .code-row pre { flex: 1; }
+    .code-row .is-wide { grid-column: 1 / -1; }
     .window-bar .label-sketch { color: var(--amber); font-weight: 600; }
     .window-bar .label-source { color: var(--accent); font-weight: 600; }
-    .ptz-code-text code { font-family: var(--f-mono); font-size: .92em; color: var(--text); }
+    .ptz-code-text code, .code-note code { font-family: var(--f-mono); font-size: .92em; color: var(--text); }
     /* Syntax colours (static spans, added at build time) */
     .c-com { color: #8396ac; font-style: italic; }
     .c-kw { color: #ff9cc0; }
@@ -1027,8 +1028,7 @@
         </div>
         <div class="summary-grid">
           <div class="summary-text reveal">
-            <p>Game Design graduate and <strong>Unity developer focused on gameplay programming in C#</strong>. I have built and published two playable WebGL games solo, from scratch, writing the gameplay systems myself: a <strong>custom object pooling system</strong>, <strong>physics and scoring</strong> for a 2D endless runner, and <strong>interaction and object-control systems</strong> for a 3D educational game.</p>
-            <p>My latest release is <a href="#protectthezone">ProtectTheZone</a>, a first-person zombie defense game built around its Echo Protocol mechanic, out now on itch.io.</p>
+            <p>Game Design graduate and <strong>Unity developer focused on gameplay programming in C#</strong>. I have built and published three games solo on itch.io, writing the gameplay systems myself: <strong>wave spawning, night difficulty and the Echo Protocol</strong> for <a href="#protectthezone">ProtectTheZone</a>, a first-person zombie defense game; a <strong>custom object pooling system</strong>, <strong>physics and scoring</strong> for a 2D endless runner; and <strong>interaction and object-control systems</strong> for a 3D educational game.</p>
             <p>Game design, level design and Blender 3D modeling are supporting skills that I use in my own games. I am a team player who values clear communication.</p>
           </div>
           <aside class="facts reveal" aria-label="Quick facts">
@@ -1166,10 +1166,11 @@
                 <p class="echo-kicker">Core mechanic</p>
                 <h4 id="echo-title" class="echo-title">Echo Protocol</h4>
                 <p class="echo-tr"><span lang="tr">Yankı Protokolü</span> in the Turkish version</p>
-                <p class="echo-text">Each new wave brings back the you from the wave before as an Echo that fights at your side. It is the idea the whole game is built around: you are not alone, but nobody else is coming.</p>
+                <p class="echo-text">Every wave you play is recorded. In the next wave that recording comes back as a hologram Echo and fights at your side, and the wave briefing shows which recording returned, with its time and accuracy. Lose and try again, and the lost attempt fights beside you too, as a red Echo.</p>
+                <p class="echo-text">It is the idea the whole game is built around: you are not alone, but nobody else is coming.</p>
               </div>
               <figure class="echo-diagram">
-                <svg viewBox="0 0 460 200" role="img" aria-label="Diagram: in wave N you fight; in wave N+1 you fight again, and the you from wave N comes back beside you as a dashed Echo.">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Diagram: wave N is recorded while you fight; in wave N+1 that recording comes back beside you as a dashed hologram Echo.">
                   <defs>
                     <marker id="echoArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3fe3c6"/></marker>
                     <radialGradient id="echoHalo"><stop offset="0" stop-color="#00c9a7" stop-opacity=".25"/><stop offset="1" stop-color="#00c9a7" stop-opacity="0"/></radialGradient>
@@ -1196,7 +1197,7 @@
                     <text x="410" y="182" text-anchor="middle" fill="#3fe3c6" font-weight="600">ECHO</text>
                     <!-- the you from wave N comes back -->
                     <path d="M118 72C200 50 330 50 392 64" fill="none" stroke="#3fe3c6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#echoArrow)"/>
-                    <text x="230" y="46" text-anchor="middle" fill="#3fe3c6" font-size="11">comes back</text>
+                    <text x="230" y="46" text-anchor="middle" fill="#3fe3c6" font-size="11">replayed</text>
                   </g>
                 </svg>
               </figure>
@@ -1210,8 +1211,13 @@
               </li>
               <li class="pillar">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></svg>
-                <h5>Five weapons</h5>
-                <p>Including a grenade that damages zombies. Cook it too close and the blast hits you too.</p>
+                <h5>Five weapons, plus grenades</h5>
+                <p>An assault rifle, a shotgun, a magnum, a sniper rifle and an axe that can break. Cook a grenade too close and the blast hits you too.</p>
+              </li>
+              <li class="pillar">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="7" height="9" rx="1"/><rect x="14" y="8" width="7" height="9" rx="1"/><path d="M5 11.5h3M16 11.5h3M10 12.5h4"/><path d="M12 3v3" stroke-dasharray="1.4 1.6"/></svg>
+                <h5>Two generators, one of you</h5>
+                <p>Zombies lean toward the generator you are farther from, so you keep moving between the two. Repair kits work only beside a generator, and an alarm sounds when the defense drops below 30%.</p>
               </li>
             </ul>
             <h4>Under the hood</h4>
@@ -1266,7 +1272,7 @@
               </figure>
             </div>
             <div class="feature-foot">
-              <p class="case-note"><strong>Personal project.</strong> A hobby game I built solo as a portfolio piece. On itch.io you can name your own price.</p>
+              <p class="case-note"><strong>Personal project.</strong> A hobby game I built solo as a portfolio piece.</p>
               <ul class="tags" aria-label="Technologies">
                 <li class="tag is-core">Unity</li><li class="tag is-core">C#</li><li class="tag">3D</li><li class="tag">First-person</li><li class="tag">Defense</li><li class="tag">Horror</li>
               </ul>
@@ -1313,10 +1319,10 @@
               </dl>
               <h4>Technical highlights</h4>
               <ul class="highlights">
-                <li><strong>Custom object pooling system in C#</strong> for optimised obstacle and environment spawning: objects are reused instead of being created and destroyed over and over.</li>
+                <li><strong>Custom object pooling system in C#</strong> for optimised obstacle and environment spawning: one pool per prefab, objects are reused instead of being created and destroyed, and every world object returns itself to the pool once it falls behind the camera.</li>
                 <li><strong>Physics system</strong> implemented from scratch.</li>
                 <li><strong>Scoring system</strong> written from scratch.</li>
-                <li><strong>WebGL build</strong> published and playable on itch.io.</li>
+                <li><strong>WebGL build</strong> published on itch.io; an updated build is on the way.</li>
               </ul>
               <ul class="tags" aria-label="Technologies">
                 <li class="tag is-core">Unity</li><li class="tag is-core">C#</li><li class="tag is-core">Object Pooling</li><li class="tag">2D</li><li class="tag">Physics</li><li class="tag">WebGL</li>
@@ -1373,15 +1379,47 @@
         <div class="section-head reveal">
           <span class="eyebrow"><span class="idx">03</span> Gameplay systems</span>
           <h2 id="systems-title">How I build</h2>
-          <p>The C# gameplay systems I wrote for my published games, and where each one is used.</p>
+          <p>The C# gameplay systems I wrote for my games, and where each one is used.</p>
         </div>
 
         <ul class="systems">
           <li class="sys reveal">
             <div class="sys-bar" aria-hidden="true"><span class="chk"></span>System · C#</div>
             <div class="sys-body">
+              <h3>Echo Protocol</h3>
+              <p>Records every wave and replays it in the next one as a hologram that fights beside the player; a lost attempt returns as a red Echo.</p>
+              <p class="used">Used in: <a href="#protectthezone">ProtectTheZone</a></p>
+            </div>
+          </li>
+          <li class="sys reveal">
+            <div class="sys-bar" aria-hidden="true"><span class="chk"></span>System · C#</div>
+            <div class="sys-body">
+              <h3>Spawn director</h3>
+              <p>Shuffles the spawn order so strong zombies skip the opening, keeps spawn points out of the player's sight and sends zombies toward the generator the player is far from.</p>
+              <p class="used">Used in: <a href="#protectthezone">ProtectTheZone</a></p>
+            </div>
+          </li>
+          <li class="sys reveal">
+            <div class="sys-bar" aria-hidden="true"><span class="chk"></span>System · C#</div>
+            <div class="sys-body">
+              <h3>Night difficulty</h3>
+              <p>Scales zombies by how dark it is when they spawn: up to 10% faster and 15% sturdier at full night, bosses left out.</p>
+              <p class="used">Used in: <a href="#protectthezone">ProtectTheZone</a></p>
+            </div>
+          </li>
+          <li class="sys reveal">
+            <div class="sys-bar" aria-hidden="true"><span class="chk"></span>System · C#</div>
+            <div class="sys-body">
+              <h3>Generator defense</h3>
+              <p>Damage tracked per generator, on-the-spot repairs with kits, a low-defense alarm and lights that dim as the defense falls.</p>
+              <p class="used">Used in: <a href="#protectthezone">ProtectTheZone</a></p>
+            </div>
+          </li>
+          <li class="sys reveal">
+            <div class="sys-bar" aria-hidden="true"><span class="chk"></span>System · C#</div>
+            <div class="sys-body">
               <h3>Object pooling</h3>
-              <p>A custom pool that reuses obstacles and environment pieces instead of creating and destroying them.</p>
+              <p>One pool per prefab: obstacles and environment pieces are reused instead of created and destroyed, and return to the pool on their own once they fall behind the camera.</p>
               <p class="used">Used in: <a href="#er-title">Endless Runner</a></p>
             </div>
           </li>
@@ -1460,54 +1498,80 @@
           </figure>
           <div class="demo-text">
             <h3>Object pooling, live</h3>
-            <p>Six obstacles are created once and recycled: taken from the pool when they spawn, returned when they leave the screen, never destroyed. It is the same pattern as the sketch below, and the one I used for spawning in Endless Runner.</p>
+            <p>Six obstacles are created once and recycled: taken from the pool when they spawn, returned when they leave the screen, never destroyed. The code below is the pool I wrote for Endless Runner; this demo runs the same idea.</p>
             <p class="demo-try">Click the game or press Space to jump.</p>
             <p class="used">Used in: <a href="#er-title">Endless Runner</a></p>
           </div>
         </div>
 
         <div class="code-row">
-          <figure class="window reveal">
+          <figure class="window reveal is-wide">
             <figcaption class="window-bar">
-              <span><span class="label-sketch">Pattern sketch:</span> object pooling</span>
+              <span><span class="label-source">From Endless Runner:</span> Havuz.cs</span>
               <span>C#</span>
             </figcaption>
-<pre tabindex="0" aria-label="Pattern sketch: object pooling in Unity C#"><code class="language-csharp"><span class="c-com">// Pattern sketch (illustrative, not project source)</span>
-<span class="c-kw">using</span> <span class="c-ty">System</span>.<span class="c-ty">Collections</span>.<span class="c-ty">Generic</span>;
-<span class="c-kw">using</span> <span class="c-ty">UnityEngine</span>;
-
-<span class="c-kw">public</span> <span class="c-kw">class</span> <span class="c-ty">ObstaclePool</span> : <span class="c-ty">MonoBehaviour</span>
+<pre tabindex="0" aria-label="Excerpt from Endless Runner, Havuz.cs: object pool and world objects that return to it"><code class="language-csharp"><span class="c-com">// nesne havuzu: Instantiate/Destroy yerine tekrar kullan</span>
+<span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-kw">class</span> <span class="c-ty">Havuz</span>
 {
-    [<span class="c-attr">SerializeField</span>] <span class="c-kw">private</span> <span class="c-ty">GameObject</span> prefab;
-    [<span class="c-attr">SerializeField</span>] <span class="c-kw">private</span> <span class="c-kw">int</span> prewarmCount = <span class="c-num">10</span>;
+    <span class="c-kw">static</span> <span class="c-kw">readonly</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">Stack</span>&lt;<span class="c-ty">GameObject</span>&gt;&gt; bos = <span class="c-kw">new</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">Stack</span>&lt;<span class="c-ty">GameObject</span>&gt;&gt;();
+    <span class="c-kw">static</span> <span class="c-kw">readonly</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">GameObject</span>&gt; kaynak = <span class="c-kw">new</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">GameObject</span>&gt;();
 
-    <span class="c-kw">private</span> <span class="c-kw">readonly</span> <span class="c-ty">Queue</span>&lt;<span class="c-ty">GameObject</span>&gt; pool =
-        <span class="c-kw">new</span> <span class="c-ty">Queue</span>&lt;<span class="c-ty">GameObject</span>&gt;();
-
-    <span class="c-kw">private</span> <span class="c-kw">void</span> <span class="c-ty">Awake</span>()
+    <span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-ty">GameObject</span> <span class="c-ty">Al</span>(<span class="c-ty">GameObject</span> prefab, <span class="c-ty">Vector3</span> konum, <span class="c-ty">Transform</span> ebeveyn = <span class="c-kw">null</span>)
     {
-        <span class="c-kw">for</span> (<span class="c-kw">int</span> i = <span class="c-num">0</span>; i &lt; prewarmCount; i++)
-            <span class="c-ty">Release</span>(<span class="c-ty">Instantiate</span>(prefab, transform));
+        <span class="c-kw">if</span> (!bos.<span class="c-ty">TryGetValue</span>(prefab, <span class="c-kw">out</span> <span class="c-kw">var</span> yigin))
+        {
+            yigin = <span class="c-kw">new</span> <span class="c-ty">Stack</span>&lt;<span class="c-ty">GameObject</span>&gt;();
+            bos[prefab] = yigin;
+        }
+        <span class="c-ty">GameObject</span> go = <span class="c-kw">null</span>;
+        <span class="c-kw">while</span> (yigin.<span class="c-ty">Count</span> &gt; <span class="c-num">0</span> &amp;&amp; go == <span class="c-kw">null</span>) go = yigin.<span class="c-ty">Pop</span>();
+        <span class="c-kw">if</span> (go == <span class="c-kw">null</span>)
+        {
+            go = <span class="c-ty">Object</span>.<span class="c-ty">Instantiate</span>(prefab, konum, <span class="c-ty">Quaternion</span>.identity, ebeveyn);
+            kaynak[go] = prefab;
+        }
+        <span class="c-kw">else</span>
+        {
+            go.transform.<span class="c-ty">SetParent</span>(ebeveyn, <span class="c-kw">false</span>);
+            go.transform.<span class="c-ty">SetPositionAndRotation</span>(konum, <span class="c-ty">Quaternion</span>.identity);
+        }
+        go.<span class="c-ty">SetActive</span>(<span class="c-kw">true</span>);
+        <span class="c-kw">return</span> go;
     }
 
-    <span class="c-kw">public</span> <span class="c-ty">GameObject</span> <span class="c-ty">Get</span>(<span class="c-ty">Vector3</span> position)
-    {
-        <span class="c-ty">GameObject</span> obj = pool.<span class="c-ty">Count</span> &gt; <span class="c-num">0</span>
-            ? pool.<span class="c-ty">Dequeue</span>()
-            : <span class="c-ty">Instantiate</span>(prefab, transform);
-        obj.transform.position = position;
-        obj.<span class="c-ty">SetActive</span>(<span class="c-kw">true</span>);
-        <span class="c-kw">return</span> obj;
-    }
+    <span class="c-com">// ...</span>
 
-    <span class="c-kw">public</span> <span class="c-kw">void</span> <span class="c-ty">Release</span>(<span class="c-ty">GameObject</span> obj)
+    <span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-kw">void</span> <span class="c-ty">Birak</span>(<span class="c-ty">GameObject</span> go)
     {
-        obj.<span class="c-ty">SetActive</span>(<span class="c-kw">false</span>);
-        pool.<span class="c-ty">Enqueue</span>(obj);
+        <span class="c-kw">if</span> (go == <span class="c-kw">null</span> || !go.activeSelf) <span class="c-kw">return</span>;
+        <span class="c-kw">if</span> (!kaynak.<span class="c-ty">TryGetValue</span>(go, <span class="c-kw">out</span> <span class="c-kw">var</span> prefab))
+        {
+            <span class="c-ty">Object</span>.<span class="c-ty">Destroy</span>(go);
+            <span class="c-kw">return</span>;
+        }
+        go.<span class="c-ty">SetActive</span>(<span class="c-kw">false</span>);
+        bos[prefab].<span class="c-ty">Push</span>(go);
+    }
+}
+
+<span class="c-com">// kameranin gerisinde kalinca havuza doner</span>
+<span class="c-kw">public</span> <span class="c-kw">abstract</span> <span class="c-kw">class</span> <span class="c-ty">DunyaNesnesi</span> : <span class="c-ty">MonoBehaviour</span>
+{
+    <span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-kw">readonly</span> <span class="c-ty">List</span>&lt;<span class="c-ty">DunyaNesnesi</span>&gt; <span class="c-ty">Aktifler</span> = <span class="c-kw">new</span> <span class="c-ty">List</span>&lt;<span class="c-ty">DunyaNesnesi</span>&gt;();
+
+    [<span class="c-attr">Tooltip</span>(<span class="c-str">"nesnenin sağa doğru uzunluğu, geride kalma hesabı için"</span>)]
+    <span class="c-kw">public</span> <span class="c-kw">float</span> genislik = <span class="c-num">1f</span>;
+
+    <span class="c-kw">protected</span> <span class="c-kw">virtual</span> <span class="c-kw">void</span> <span class="c-ty">OnEnable</span>() =&gt; <span class="c-ty">Aktifler</span>.<span class="c-ty">Add</span>(<span class="c-kw">this</span>);
+    <span class="c-kw">protected</span> <span class="c-kw">virtual</span> <span class="c-kw">void</span> <span class="c-ty">OnDisable</span>() =&gt; <span class="c-ty">Aktifler</span>.<span class="c-ty">Remove</span>(<span class="c-kw">this</span>);
+
+    <span class="c-kw">protected</span> <span class="c-kw">virtual</span> <span class="c-kw">void</span> <span class="c-ty">Update</span>()
+    {
+        <span class="c-kw">if</span> (transform.position.x + genislik &lt; <span class="c-ty">KameraTakip</span>.<span class="c-ty">SolKenar</span> - <span class="c-num">3f</span>) <span class="c-ty">Havuz</span>.<span class="c-ty">Birak</span>(gameObject);
     }
 }</code></pre>
           </figure>
-          <figure class="window reveal">
+          <figure class="window reveal is-wide">
             <figcaption class="window-bar">
               <span><span class="label-sketch">Pattern sketch:</span> interaction system</span>
               <span>C#</span>
@@ -1542,7 +1606,7 @@
 }</code></pre>
           </figure>
         </div>
-        <p class="code-note reveal">Simplified sketches of the two patterns above, written for this page. They are not excerpts from the project source.</p>
+        <p class="code-note reveal">The object pool is an excerpt from Endless Runner's source (Havuz.cs): the static <code>Sifirla</code> reset and a typed <code>Al&lt;T&gt;</code> overload are left out (<code>// ...</code>) and the comments are the original Turkish ones. The interaction system is a simplified sketch written for this page, not an excerpt from the project source.</p>
       </div>
     </section>
 
@@ -1560,9 +1624,9 @@
               <li>Unity <span>engine</span></li>
               <li>C# <span>primary language</span></li>
               <li>Object-oriented programming (OOP)</li>
-              <li>Gameplay systems <span>pooling · interaction · scoring</span></li>
+              <li>Gameplay systems <span>waves · pooling · interaction</span></li>
               <li>Game physics</li>
-              <li>WebGL builds &amp; publishing</li>
+              <li>WebGL &amp; desktop builds, publishing</li>
             </ul>
           </div>
           <div class="skill-group reveal">
@@ -1741,7 +1805,7 @@
       log('<span class="k-rel">[Pool]</span> Prewarm ×' + POOL_SIZE);
     }
 
-    // Pool API, mirrors the C# sketch below
+    // Pool API: same idea as the Havuz.cs excerpt below
     function get() {
       for (var i = 0; i < pool.length; i++) {
         var o = pool[i];
