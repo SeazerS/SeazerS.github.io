@@ -60,6 +60,9 @@
           "https://winterap.itch.io",
           "https://seazer.artstation.com"
         ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Istanbul", "addressCountry": "TR" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Nişantaşı University" },
+        "knowsLanguage": ["tr", "en"],
         "knowsAbout": [
           "Unity",
           "C#",
@@ -207,6 +210,7 @@
       background: var(--steel-2); border: 1px solid var(--edge); padding: 9px 14px; cursor: pointer;
     }
     .text-btn:hover { border-color: var(--holo); }
+    a.text-btn, .nav-list a.text-btn { display: inline-block; padding: 9px 14px; color: var(--ink); font-size: 14.5px; line-height: 1; text-decoration: none; }
 
     /* ============================================================
        Buttons: chamfered corners, like the game's bevelled menu buttons.
@@ -401,6 +405,16 @@
     .sub > h4 { padding-bottom: 12px; }
     .sub > h4 + p { max-width: 70ch; margin-bottom: 16px; }
 
+    /* How it plays: the core mechanic leads, the rest sit in two columns */
+    .play { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); border-bottom: 1px solid var(--seam); }
+    .play > div { padding: 18px 0 20px; border-top: 1px solid var(--seam); }
+    .play dt { color: var(--ink); font-size: 21px; line-height: 1.25; font-stretch: 75%; font-weight: 700; }
+    .play dd { margin-top: 6px; max-width: 62ch; }
+    .play small { display: block; margin-top: 8px; color: var(--dim); font-size: 14px; line-height: 1.4; font-stretch: 88%; font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .play > .is-core { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; padding: clamp(22px, 3vw, 34px) 0; }
+    .play > .is-core dt { color: var(--holo); font-size: clamp(38px, 4.6vw, 60px); line-height: .92; font-stretch: 62%; font-weight: 800; text-transform: uppercase; }
+    .play > .is-core dd { margin-top: 0; color: var(--ink); font-size: 18.5px; }
+
     /* Media: trailer and cover images. The background is what shows if an image is missing. */
     .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--seam-2); background: var(--pit); }
     .media.is-cover { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--steel); }
@@ -510,6 +524,9 @@
     @media (max-width: 720px) {
       body { font-size: 16.5px; }
       .ledger.is-wide { grid-template-columns: minmax(0, 1fr); }
+      .play { grid-template-columns: minmax(0, 1fr); }
+      .play > .is-core { display: block; }
+      .play > .is-core dd { margin-top: 14px; font-size: 17.5px; }
       .ledger.is-wide > dt { padding-bottom: 0; }
       .ledger.is-wide > dd { padding-top: 6px; border-top: 0; }
       .facts { grid-template-columns: minmax(112px, 27%) minmax(0, 1fr); column-gap: 0; }
@@ -522,15 +539,21 @@
     }
     @media (max-width: 600px) {
       /* Two lines, each as large as the measure allows */
-      .name { white-space: pre-line; font-size: calc((100vw - 2 * var(--gutter)) / 4.45); font-size: calc(100cqw / 4.36); line-height: 1.06; }
+      .name { white-space: pre-line; font-size: calc((100vw - 2 * var(--gutter)) / 4.45); font-size: calc(100cqw / 4.36); line-height: 1.24; }
       .closing span { display: block; }
       .closing { white-space: normal; width: auto; font-size: calc((100vw - 2 * var(--gutter)) / 4.8); font-size: calc(100cqw / 4.7); line-height: .96; }
       .name span { display: block; }
+      .nav-list { -webkit-mask-image: none; mask-image: none; justify-content: space-between; gap: 0; padding-inline: calc(var(--gutter) - 7px); }
+      .nav-list a { padding: 8px 7px; font-size: 15px; font-stretch: 80%; }
       #echoCanvas { aspect-ratio: 4 / 3; }
       .hero .cta .btn, .project-copy .cta .btn { flex: 1 1 100%; }
       .certs li { grid-template-columns: minmax(0, 1fr); }
       .certs a { grid-column: 1; grid-row: auto; justify-self: start; }
       .code-toggle { margin-left: 0; flex-basis: 100%; }
+    }
+
+    @media (max-width: 359px) {
+      .nav-list a { font-stretch: 64%; padding-inline: 5px; }
     }
 
     /* ============================================================
@@ -559,15 +582,20 @@
       body { font-size: 10pt; line-height: 1.4; overflow: visible; }
 
       .site-header, .skip-link, .demo, .demo-row, .media, .code, .sub.is-code, .hero .cta, .mark, .status,
-      .contact, .site-footer, .js-only, #summary .ledger, .btn svg, .pitch,
-      .is-play .ledger > dt:not(.is-core), .is-play .ledger > dt:not(.is-core) + dd { display: none !important; }
+      .contact, .site-footer, .js-only, #summary .ledger, .btn svg, .pitch, .tagline, .note,
+      .section-head p, .play > div:not(.is-core), .play small, .is-play > h4, .sub:not(.is-play) > h4, .ledger small,
+      .project-copy .ledger, #summary .prose p + p { display: none !important; }
 
-      /* Page 1 reads as a complete one-page résumé: header, summary, skills, education and certifications.
-         The projects follow from page 2. */
+      /* Two pages: header, summary and skills, then straight into the projects; education and certifications close it */
       main { display: flex; flex-direction: column; }
       #skills { order: 2; }
-      #certifications { order: 3; }
-      #projects { order: 4; break-before: page; margin-top: 0; }
+      #projects { order: 3; }
+      #certifications { order: 4; }
+      .project-head, .play > .is-core { break-inside: avoid; }
+      .play { display: block; border: 0; }
+      .play > .is-core { display: grid; grid-template-columns: 42mm minmax(0, 1fr); column-gap: 0; padding: 2.5pt 0; }
+      .play > .is-core dt { color: #000; font-size: 9.5pt; line-height: 1.45; font-weight: 700; text-transform: none; }
+      .play > .is-core dd { font-size: inherit; color: var(--text); max-width: none; }
 
       .hero { padding: 0; overflow: visible; }
       .masthead, .fit { container-type: normal; margin-top: 0; }
@@ -578,16 +606,17 @@
       .hero-copy { display: block; }
       .role { font-size: 12pt; }
       .role .lang { color: #000; }
-      .hero .ledger { margin-top: 7pt; }
+      .hero .ledger > .is-city { grid-column: 2 / -1; }
+      .hero .ledger { margin-top: 5pt; grid-template-columns: 17mm minmax(0, 1fr) 17mm minmax(0, 1.25fr); }
 
-      .section { padding-block: 0; margin-top: 14pt; }
+      .section { padding-block: 0; margin-top: 11pt; }
       .section-head { display: block; padding-bottom: 1.5pt; margin-bottom: 5pt; border-bottom: 1.2pt solid #000; break-after: avoid; }
       .section-head h2 { font-size: 12.5pt; line-height: 1.2; }
       .section-head p { font-size: 9pt; }
       .section-head.is-flush { margin-bottom: 0; }
       h1, h2, h3, h4 { break-after: avoid; }
 
-      .project + .project { margin-top: 11pt; padding-top: 9pt; border-top: 0.6pt solid var(--seam-2); }
+      .project + .project { margin-top: 11pt; padding-top: 0; border-top: 0; }
       .project-head { gap: 0 16pt; }
       .project-title, .fit .project-title { width: auto; font-size: 13pt; text-transform: none; white-space: normal; line-height: 1.2; }
       .project-status, .project-kicker { font-size: 9.5pt; }
@@ -596,20 +625,22 @@
       .tagline + .lede { margin-top: 2pt; }
       .prose p, .ledger.is-wide > dd > *, .sub > h4 + p { max-width: none; }
       .prose p + p { margin-top: 5pt; }
-      .sub { margin-top: 8pt; }
+      .sub { margin-top: 4pt; }
       h4 { font-size: 10.5pt; }
       .sub > h4 { padding-bottom: 2pt; }
       .note { margin-top: 4pt; padding-left: 7pt; border-left-width: 1.5pt; font-size: 9.5pt; }
 
       .ledger { grid-template-columns: 30mm minmax(0, 1fr); }
       .ledger.is-wide { grid-template-columns: 42mm minmax(0, 1fr); }
-      .ledger > dt, .ledger > dd, .ledger.is-wide > dt, .ledger.is-wide > dd { padding-block: 3pt; break-inside: avoid; }
+      .ledger > dt, .ledger > dd, .ledger.is-wide > dt, .ledger.is-wide > dd { padding-block: 2.5pt; break-inside: avoid; }
       .ledger > dt { font-size: 9pt; line-height: 1.5; }
       .ledger.is-wide > dt { font-size: 9.5pt; line-height: 1.45; }
       .ledger small { font-size: 8.5pt; margin-top: 0; }
-      .facts { grid-template-columns: 30mm minmax(0, 1fr); column-gap: 0; margin-top: 6pt; }
-      .facts > div { display: contents; }
-      .facts dt, .facts dd { padding: 2pt 0; border-top: 1px solid var(--seam); }
+      .facts { display: block; margin-top: 4pt; border: 0; }
+      .facts > div { display: inline; padding: 0; border: 0; }
+      .facts > div:not(:last-child)::after { content: ". "; }
+      .facts dt, .facts dd { display: inline; padding: 0; border: 0; }
+      .facts dt::after { content: ": "; }
       .facts dt { font-size: 9pt; line-height: 1.5; }
       .project-copy .ledger { margin-top: 5pt; }
 
@@ -649,7 +680,8 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#certifications">Certifications</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li class="nav-print js-only"><button type="button" class="text-btn" data-print>Save as PDF</button></li>
+          <!-- CV: upload Saban-Ulkuseven-CV.pdf to the repository next to this file -->
+          <li class="nav-print"><a class="text-btn" href="Saban-Ulkuseven-CV.pdf" download>Download CV</a></li>
         </ul>
       </nav>
     </div>
@@ -671,9 +703,11 @@
             <p class="pitch">I build gameplay systems in Unity and C#. My latest game, Protect The Zone, is a first-person zombie defense shooter built around the Echo Protocol: every wave you play is recorded, and in the next wave that recording fights at your side.</p>
             <div class="cta">
               <a class="btn" href="#protectthezone">See Protect The Zone</a>
+              <a class="btn is-ghost" href="Saban-Ulkuseven-CV.pdf" download>Download CV</a>
               <a class="btn is-ghost" href="mailto:sabanulkuseven56@gmail.com">Email me</a>
             </div>
             <dl class="ledger">
+              <dt>Location</dt><dd class="is-city">Istanbul, Türkiye</dd>
               <dt>Email</dt><dd><a href="mailto:sabanulkuseven56@gmail.com">sabanulkuseven56@gmail.com</a></dd>
               <dt>LinkedIn</dt><dd><a class="is-url" href="https://www.linkedin.com/in/%C5%9Faban-%C3%BClk%C3%BCseven-05035a369" target="_blank" rel="noopener noreferrer">linkedin.com/in/şaban-ülküseven-05035a369<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
               <dt>GitHub</dt><dd><a class="is-url" href="https://github.com/SeazerS" target="_blank" rel="noopener noreferrer">github.com/SeazerS<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
@@ -741,15 +775,14 @@
         </div>
         <div class="two-col">
           <div class="prose">
-            <p>Game Design graduate and <strong>Unity developer focused on gameplay programming in C#</strong>. I have built three games solo and wrote their gameplay systems myself: the <strong>Echo Protocol record-and-replay mechanic, wave spawning and night difficulty</strong> for <a href="#protectthezone">Protect The Zone</a>, a first-person zombie defense shooter; a <strong>custom object pool, physics and scoring</strong> for a 2D endless runner; and <strong>interaction and object-control systems</strong> for a 3D educational game.</p>
-            <p>Game design, level design and Blender 3D modeling are supporting skills that I use in my own games. I am a team player who values clear communication.</p>
+            <p>Game Design graduate (Nişantaşı University, 2026) and <strong>Unity developer focused on gameplay programming in C#</strong>. I have built three games solo and wrote their gameplay systems myself: the <strong>Echo Protocol record-and-replay mechanic, wave spawning and night difficulty</strong> for <a href="#protectthezone">Protect The Zone</a>, a first-person zombie defense shooter; a <strong>custom object pool, physics and scoring</strong> for a 2D endless runner; and <strong>interaction and object-control systems</strong> for a 3D educational game.</p>
+            <p>Game design, level design and Blender 3D modeling are supporting skills that I use in my own games.</p>
           </div>
           <dl class="ledger">
-            <dt>Role</dt><dd>Unity Developer &amp; Gameplay Programmer</dd>
-            <dt>Language</dt><dd>C#</dd>
-            <dt>Engine</dt><dd>Unity</dd>
+            <dt>Works with</dt><dd>Unity and C#</dd>
             <dt>Games</dt><dd>3, built solo. Protect The Zone and Energy Hunter are live on itch.io.</dd>
-            <dt>Education</dt><dd>Game Design graduate</dd>
+            <dt>Education</dt><dd>Game Design, Nişantaşı University, 2026</dd>
+            <dt>Languages</dt><dd>Turkish (native), English (intermediate)</dd>
             <dt>Certificates</dt><dd>4, including Unity Junior Programmer (2026)</dd>
           </dl>
         </div>
@@ -785,7 +818,7 @@
             </div>
             <div class="project-copy">
               <p class="tagline">The you from the last wave fights at your side.</p>
-              <p class="lede">You hold a quarantine zone across two maps, Quarantine Street and City Center, and keep two generators running through waves of zombies until the Executioner arrives. Darkness hides the zombies and your flashlight finds them.</p>
+              <p class="lede">You hold a quarantine zone and keep two generators running through waves of zombies until the Executioner arrives. Darkness hides the zombies and your flashlight finds them.</p>
               <div class="cta">
                 <a class="btn" href="https://winterap.itch.io/protect-the-zone" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v8.5M4.2 6.8 8 10.6l3.8-3.8M2.5 14h11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -795,27 +828,37 @@
             </div>
           </div>
           <dl class="facts">
-            <div><dt>Role</dt><dd>Solo developer</dd></div>
-            <div><dt>Built with</dt><dd>Unity, C#</dd></div>
-            <div><dt>Released</dt><dd><time datetime="2026-12-22">22 December 2026</time> on itch.io</dd></div>
-            <div><dt>Download</dt><dd>604 MB, name your own price</dd></div>
-            <div><dt>Languages</dt><dd>Turkish and English</dd></div>
+            <div><dt>Role</dt><dd>Solo developer, Unity and C#</dd></div>
+            <div><dt>Maps</dt><dd>Quarantine Street (5 waves and a boss), City Center (6 waves and a boss)</dd></div>
+            <div><dt>Released</dt><dd><time datetime="2026-12-22">22 December 2026</time> on itch.io (604 MB, name your own price)</dd></div>
+            <div><dt>Sound</dt><dd>Made with the help of AI tools</dd></div>
+            <div><dt>Game languages</dt><dd>Turkish and English</dd></div>
             <div><dt>Trailer</dt><dd><a class="is-url" href="https://www.youtube.com/watch?v=Ui9MmBI2FuY" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=Ui9MmBI2FuY<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
           </dl>
 
           <div class="sub is-play">
             <h4>How it plays</h4>
-            <dl class="ledger is-wide">
-              <dt class="is-core">Echo Protocol<small><span lang="tr">Yankı Protokolü</span> in the Turkish version</small></dt>
-              <dd><p>Every wave you play is recorded. In the next wave that recording comes back as a hologram Echo and fights at your side, and the wave briefing shows which recording returned, with its time and accuracy. Lose and retry, and the lost attempt fights beside you as a red Echo. It is the idea the whole game is built around: you are not alone, but nobody else is coming.</p></dd>
-              <dt>Awareness over reflex</dt>
-              <dd><p>Darkness hides the zombies and your flashlight finds them, so reading light, distance and timing matters more than fast reactions. The lamps run off the generators and go dark as the defense falls, and blackout waves take the grid down entirely.</p></dd>
-              <dt>Arsenal</dt>
-              <dd><p>An assault rifle, a shotgun, a magnum, a sniper rifle and an axe that wears out and breaks, plus grenades: cook one too close and the blast hits you too.</p></dd>
-              <dt>The Executioner</dt>
-              <dd><p>The boss comes last in its wave and calls in a horde when enraged. When the final kill of a run is a bullet, a slow-motion camera follows it.</p></dd>
-              <dt>Progression</dt>
-              <dd><p>Three difficulties plus Nightmare, which unlocks after clearing Hard. Every wave has two star objectives, and the game keeps ranks, medals and per-map records.</p></dd>
+            <dl class="play">
+              <div class="is-core">
+                <dt>Echo Protocol<small><span lang="tr">Yankı Protokolü</span> in the Turkish version</small></dt>
+                <dd>Every wave you play is recorded. In the next wave that recording comes back as a hologram and fights at your side, and the wave briefing shows its time and accuracy. Lose and retry, and the lost attempt fights beside you as a red Echo. You are not alone, but nobody else is coming.</dd>
+              </div>
+              <div>
+                <dt>Awareness over reflex</dt>
+                <dd>Reading light, distance and timing matters more than fast reactions. The lamps run off the generators and go dark as the defense falls, and blackout waves take the grid down entirely.</dd>
+              </div>
+              <div>
+                <dt>Arsenal</dt>
+                <dd>An assault rifle, a shotgun, a magnum, a sniper rifle and an axe that wears out and breaks, plus grenades: cook one too close and the blast hits you too.</dd>
+              </div>
+              <div>
+                <dt>The Executioner</dt>
+                <dd>The boss arrives late in its wave and calls in a horde when enraged. When the final kill of a run is a bullet, a slow-motion camera follows it.</dd>
+              </div>
+              <div>
+                <dt>Progression</dt>
+                <dd>Three difficulties plus Nightmare, which unlocks after clearing Hard. Every wave has two star objectives, and the game keeps ranks, medals and per-map records.</dd>
+              </div>
             </dl>
           </div>
 
@@ -823,7 +866,7 @@
             <h4>Under the hood</h4>
             <dl class="ledger is-wide">
               <dt>Spawn director</dt>
-              <dd><p>Shuffles each wave's spawn order so the strong types stay out of the opening, never spawns a zombie within 22 m of the player or in plain view, keeps giants away from low doorways, and makes each zombie more likely to pick the generator that is farther from the player and under less pressure.</p></dd>
+              <dd><p>Shuffles each wave's spawn order and holds the strong types back from the opening. Zombies spawn out of the player's sight and at least 22 m away, or at the farthest point when none qualifies. It keeps giants away from low doorways and makes each zombie more likely to pick the generator that is farther from the player and under less pressure.</p></dd>
               <dt>Night difficulty</dt>
               <dd><p>A day/night system feeds the difficulty: zombies that spawn at full night are up to 10% faster and 15% sturdier, bosses excluded.</p></dd>
               <dt>Generator defense</dt>
@@ -842,10 +885,52 @@
             <details class="code" open>
               <summary>
                 <span class="code-file">GameManager.cs</span>
+                <span class="code-what">Which generator a zombie attacks</span>
+                <span class="code-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="code-note"><p>Each generator gets a weight: higher when it is far from the player, lower for every zombie already heading there. The Echo demo at the top of this page uses the same weights. In the code, <code>sayi</code> is count, <code>agirlik</code> weight, <code>uzak</code> distance and <code>toplam</code> total.</p></div>
+<pre tabindex="0" aria-label="Excerpt from Protect The Zone, GameManager.cs: choosing the generator a zombie attacks"><code><span class="c-com">// biraz akıl: az zombi yönelmiş ve oyuncudan uzak savunma noktası daha çekici</span>
+<span class="c-ty">Transform</span> oyuncuT;
+
+<span class="c-kw">int</span> <span class="c-ty">SavunmaNoktasiSec</span>()
+{
+    <span class="c-kw">int</span> n = <span class="c-ty">EnemyAttackPoint</span>.<span class="c-ty">Length</span>;
+    <span class="c-kw">if</span> (n &lt;= <span class="c-num">1</span>) <span class="c-kw">return</span> <span class="c-num">0</span>;
+    <span class="c-ty">OyuncuyuBul</span>();
+    <span class="c-kw">var</span> sayi = <span class="c-kw">new</span> <span class="c-kw">int</span>[n];
+    <span class="c-kw">foreach</span> (<span class="c-ty">Dusman</span> d <span class="c-kw">in</span> <span class="c-ty">Dusman</span>.<span class="c-ty">Hepsi</span>)
+    {
+        <span class="c-kw">if</span> (d == <span class="c-kw">null</span> || d.<span class="c-ty">OlduMu</span> || d.<span class="c-ty">Hedef</span> == <span class="c-kw">null</span>) <span class="c-kw">continue</span>;
+        <span class="c-kw">int</span> i = <span class="c-ty">System</span>.<span class="c-ty">Array</span>.<span class="c-ty">IndexOf</span>(<span class="c-ty">EnemyAttackPoint</span>, d.<span class="c-ty">Hedef</span>);
+        <span class="c-kw">if</span> (i &gt;= <span class="c-num">0</span>) sayi[i]++;
+    }
+    <span class="c-kw">var</span> agirlik = <span class="c-kw">new</span> <span class="c-kw">float</span>[n];
+    <span class="c-kw">float</span> enUzak = <span class="c-num">0.1f</span>, toplam = <span class="c-num">0f</span>;
+    <span class="c-kw">for</span> (<span class="c-kw">int</span> i = <span class="c-num">0</span>; i &lt; n; i++)
+        <span class="c-kw">if</span> (oyuncuT != <span class="c-kw">null</span>) enUzak = <span class="c-ty">Mathf</span>.<span class="c-ty">Max</span>(enUzak, <span class="c-ty">Vector3</span>.<span class="c-ty">Distance</span>(oyuncuT.position, <span class="c-ty">EnemyAttackPoint</span>[i].transform.position));
+    <span class="c-kw">for</span> (<span class="c-kw">int</span> i = <span class="c-num">0</span>; i &lt; n; i++)
+    {
+        <span class="c-kw">float</span> uzak = oyuncuT != <span class="c-kw">null</span> ? <span class="c-ty">Vector3</span>.<span class="c-ty">Distance</span>(oyuncuT.position, <span class="c-ty">EnemyAttackPoint</span>[i].transform.position) / enUzak : <span class="c-num">1f</span>;
+        agirlik[i] = (<span class="c-num">0.6f</span> + <span class="c-num">0.8f</span> * uzak) / (<span class="c-num">1f</span> + <span class="c-num">0.5f</span> * sayi[i]);
+        toplam += agirlik[i];
+    }
+    <span class="c-kw">float</span> r = <span class="c-ty">Random</span>.value * toplam;
+    <span class="c-kw">for</span> (<span class="c-kw">int</span> i = <span class="c-num">0</span>; i &lt; n; i++)
+    {
+        r -= agirlik[i];
+        <span class="c-kw">if</span> (r &lt;= <span class="c-num">0f</span>) <span class="c-kw">return</span> i;
+    }
+    <span class="c-kw">return</span> n - <span class="c-num">1</span>;
+}</code></pre>
+            </details>
+
+            <details class="code">
+              <summary>
+                <span class="code-file">GameManager.cs</span>
                 <span class="code-what">Night difficulty and atmosphere</span>
                 <span class="code-toggle" aria-hidden="true"></span>
               </summary>
-              <div class="code-note"><p>How the day/night system plugs into the game. Zombies that spawn at night get up to 10% more speed and 15% more health through a lerp on the night value, and bosses are skipped. <code>Start()</code> also wires up the generator-powered lights and the two directors that run the night lighting and the ambient details.</p></div>
+              <div class="code-note"><p>How the day/night system plugs into the game. Zombies that spawn at night get up to 10% more speed and 15% more health through a lerp on the night value, and bosses are skipped. <code>Start()</code> also wires up the generator-powered lights and the two directors that run the night lighting and the ambient details. In the code, <code>gece</code> is night, <code>can</code> health, <code>hiz</code> speed and <code>hasar</code> damage.</p></div>
 <pre tabindex="0" aria-label="Excerpt from Protect The Zone, GameManager.cs: night difficulty and atmosphere setup"><code>[<span class="c-attr">Header</span>(<span class="c-str">"Gece Zorlugu"</span>)]
 [<span class="c-attr">Tooltip</span>(<span class="c-str">"Bos birakilirsa sahnede otomatik bulunur."</span>)]
 <span class="c-kw">public</span> <span class="c-ty">GeceGunduzSistemi</span> gunSistemi;
@@ -884,48 +969,6 @@
     <span class="c-com">// ...</span>
 }</code></pre>
             </details>
-
-            <details class="code">
-              <summary>
-                <span class="code-file">GameManager.cs</span>
-                <span class="code-what">Which generator a zombie attacks</span>
-                <span class="code-toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="code-note"><p>Each generator gets a weight: higher when it is far from the player, lower for every zombie already heading there. The Echo demo at the top of this page uses the same weights.</p></div>
-<pre tabindex="0" aria-label="Excerpt from Protect The Zone, GameManager.cs: choosing the generator a zombie attacks"><code><span class="c-com">// biraz akıl: az zombi yönelmiş ve oyuncudan uzak savunma noktası daha çekici</span>
-<span class="c-ty">Transform</span> oyuncuT;
-
-<span class="c-kw">int</span> <span class="c-ty">SavunmaNoktasiSec</span>()
-{
-    <span class="c-kw">int</span> n = <span class="c-ty">EnemyAttackPoint</span>.<span class="c-ty">Length</span>;
-    <span class="c-kw">if</span> (n &lt;= <span class="c-num">1</span>) <span class="c-kw">return</span> <span class="c-num">0</span>;
-    <span class="c-ty">OyuncuyuBul</span>();
-    <span class="c-kw">var</span> sayi = <span class="c-kw">new</span> <span class="c-kw">int</span>[n];
-    <span class="c-kw">foreach</span> (<span class="c-ty">Dusman</span> d <span class="c-kw">in</span> <span class="c-ty">Dusman</span>.<span class="c-ty">Hepsi</span>)
-    {
-        <span class="c-kw">if</span> (d == <span class="c-kw">null</span> || d.<span class="c-ty">OlduMu</span> || d.<span class="c-ty">Hedef</span> == <span class="c-kw">null</span>) <span class="c-kw">continue</span>;
-        <span class="c-kw">int</span> i = <span class="c-ty">System</span>.<span class="c-ty">Array</span>.<span class="c-ty">IndexOf</span>(<span class="c-ty">EnemyAttackPoint</span>, d.<span class="c-ty">Hedef</span>);
-        <span class="c-kw">if</span> (i &gt;= <span class="c-num">0</span>) sayi[i]++;
-    }
-    <span class="c-kw">var</span> agirlik = <span class="c-kw">new</span> <span class="c-kw">float</span>[n];
-    <span class="c-kw">float</span> enUzak = <span class="c-num">0.1f</span>, toplam = <span class="c-num">0f</span>;
-    <span class="c-kw">for</span> (<span class="c-kw">int</span> i = <span class="c-num">0</span>; i &lt; n; i++)
-        <span class="c-kw">if</span> (oyuncuT != <span class="c-kw">null</span>) enUzak = <span class="c-ty">Mathf</span>.<span class="c-ty">Max</span>(enUzak, <span class="c-ty">Vector3</span>.<span class="c-ty">Distance</span>(oyuncuT.position, <span class="c-ty">EnemyAttackPoint</span>[i].transform.position));
-    <span class="c-kw">for</span> (<span class="c-kw">int</span> i = <span class="c-num">0</span>; i &lt; n; i++)
-    {
-        <span class="c-kw">float</span> uzak = oyuncuT != <span class="c-kw">null</span> ? <span class="c-ty">Vector3</span>.<span class="c-ty">Distance</span>(oyuncuT.position, <span class="c-ty">EnemyAttackPoint</span>[i].transform.position) / enUzak : <span class="c-num">1f</span>;
-        agirlik[i] = (<span class="c-num">0.6f</span> + <span class="c-num">0.8f</span> * uzak) / (<span class="c-num">1f</span> + <span class="c-num">0.5f</span> * sayi[i]);
-        toplam += agirlik[i];
-    }
-    <span class="c-kw">float</span> r = <span class="c-ty">Random</span>.value * toplam;
-    <span class="c-kw">for</span> (<span class="c-kw">int</span> i = <span class="c-num">0</span>; i &lt; n; i++)
-    {
-        r -= agirlik[i];
-        <span class="c-kw">if</span> (r &lt;= <span class="c-num">0f</span>) <span class="c-kw">return</span> i;
-    }
-    <span class="c-kw">return</span> n - <span class="c-num">1</span>;
-}</code></pre>
-            </details>
           </div>
         </article>
 
@@ -948,7 +991,7 @@
                    alt="Endless Runner cover art, an illustration rather than a gameplay screenshot: a cartoon caveman carrying a stone axe runs across a stone-brick path at dusk inside a glowing orange power-up ring, collecting gold coins, with palm trees, purple mountains and a smoking volcano behind him">
             </div>
             <div class="project-copy">
-              <p class="lede">An endless runner spawns obstacles and environment pieces without end, so I built the spawning on a custom object pool and wrote the physics and scoring from scratch.</p>
+              <p class="lede">An endless runner spawns obstacles and environment pieces without end, so I built the spawning on a custom object pool.</p>
               <p class="note">A new build is on the way, and the play link returns with it.</p>
               <div class="cta" hidden>
                 <a class="btn" href="https://winterap.itch.io/endless-runner-2d-arcade-game" target="_blank" rel="noopener noreferrer">
@@ -969,10 +1012,8 @@
             <dl class="ledger is-wide">
               <dt>Object pooling</dt>
               <dd><p>One pool per prefab. Obstacles and environment pieces are reused instead of created and destroyed, and each world object returns itself to the pool once it falls behind the camera.</p></dd>
-              <dt>Physics</dt>
-              <dd><p>Physics for the core runner gameplay, implemented from scratch.</p></dd>
-              <dt>Scoring</dt>
-              <dd><p>A scoring system written from scratch as part of the core loop.</p></dd>
+              <dt>Physics and scoring</dt>
+              <dd><p>Both written from scratch for the core runner loop.</p></dd>
             </dl>
           </div>
 
@@ -1027,12 +1068,14 @@
                 <span class="code-what">The object pool, and world objects that return to it</span>
                 <span class="code-toggle" aria-hidden="true"></span>
               </summary>
-              <div class="code-note"><p>Excerpt from Endless Runner's source. The static <code>Sifirla</code> reset and a typed <code>Al&lt;T&gt;</code> overload are skipped (<code>// ...</code>), and the comments are the original Turkish ones.</p></div>
+              <div class="code-note"><p>Excerpt from Endless Runner's source. The static <code>Sifirla</code> reset and a typed <code>Al&lt;T&gt;</code> overload are skipped (<code>// ...</code>), and the comments are the original Turkish ones. In the code, <code>Al</code> is get, <code>Birak</code> release, <code>bos</code> the idle objects and <code>kaynak</code> the source prefab.</p></div>
 <pre tabindex="0" aria-label="Excerpt from Endless Runner, Havuz.cs: the object pool and world objects that return to it"><code><span class="c-com">// nesne havuzu: Instantiate/Destroy yerine tekrar kullan</span>
 <span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-kw">class</span> <span class="c-ty">Havuz</span>
 {
     <span class="c-kw">static</span> <span class="c-kw">readonly</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">Stack</span>&lt;<span class="c-ty">GameObject</span>&gt;&gt; bos = <span class="c-kw">new</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">Stack</span>&lt;<span class="c-ty">GameObject</span>&gt;&gt;();
     <span class="c-kw">static</span> <span class="c-kw">readonly</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">GameObject</span>&gt; kaynak = <span class="c-kw">new</span> <span class="c-ty">Dictionary</span>&lt;<span class="c-ty">GameObject</span>, <span class="c-ty">GameObject</span>&gt;();
+
+    <span class="c-com">// ...</span>
 
     <span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-ty">GameObject</span> <span class="c-ty">Al</span>(<span class="c-ty">GameObject</span> prefab, <span class="c-ty">Vector3</span> konum, <span class="c-ty">Transform</span> ebeveyn = <span class="c-kw">null</span>)
     {
@@ -1106,7 +1149,7 @@
                    alt="Energy Hunter cover art: a 3D educational game about finding energy-wasting devices, made in Unity">
             </div>
             <div class="project-copy">
-              <p class="lede">Players explore a home and a school to find energy-wasting devices, and each one opens a contextual popup. All interaction logic and object-control systems are written from scratch in C#.</p>
+              <p class="lede">Players explore a home and a school to find the devices that waste energy, with a robot companion as their guide.</p>
               <div class="cta">
                 <a class="btn" href="https://winterap.itch.io/energy-hunter" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>
@@ -1125,13 +1168,11 @@
             <h4>Under the hood</h4>
             <dl class="ledger is-wide">
               <dt>Interaction system</dt>
-              <dd><p>Players find and interact with energy-wasting devices, and each one triggers a contextual popup.</p></dd>
-              <dt>Object control</dt>
-              <dd><p>Object-control systems written from scratch in C#.</p></dd>
+              <dd><p>Each device opens its own contextual popup when the player interacts with it. The interaction logic and the object-control systems are written from scratch in C#.</p></dd>
               <dt>Level progression</dt>
               <dd><p>Two levels, Home and School, with more devices in the second. A level is complete when every energy-wasting device is found.</p></dd>
               <dt>Run tracking</dt>
-              <dd><p>No time limit, but the completion time of each run is recorded. A robot companion guides the player.</p></dd>
+              <dd><p>No time limit, but the completion time of each run is recorded.</p></dd>
             </dl>
           </div>
         </article>
@@ -1150,13 +1191,15 @@
           <dt>Gameplay systems</dt>
           <dd><p>Wave spawning and difficulty scaling, record and replay (Echo Protocol), object pooling, interaction systems, scoring, game physics</p></dd>
           <dt>Unity features<small>All used in Protect The Zone</small></dt>
-          <dd><p>NavMesh agents, coroutines, physics queries (raycast and linecast), TextMeshPro and UI, PlayerPrefs save data, C# events, localization</p></dd>
+          <dd><p>NavMesh agents, coroutines, line-of-sight checks (Physics.Linecast), TextMeshPro and Unity UI, PlayerPrefs save data, C# events, localization</p></dd>
           <dt>Builds and publishing</dt>
           <dd><p>WebGL and desktop builds, itch.io releases</p></dd>
           <dt>Tools</dt>
           <dd><p>Unity Editor, GitHub, Blender</p></dd>
           <dt>Supporting</dt>
           <dd><p>Game design, level design, 3D modeling, UI/UX. <a href="https://seazer.artstation.com" target="_blank" rel="noopener noreferrer">3D work on ArtStation<span class="visually-hidden"> (opens in a new tab)</span></a></p></dd>
+          <dt>Languages</dt>
+          <dd><p>Turkish (native), English (intermediate, conversational)</p></dd>
           <dt>Ways of working</dt>
           <dd><p>Communication, teamwork, problem solving, self-learning, adaptability</p></dd>
         </dl>
@@ -1170,9 +1213,8 @@
           <h2 id="certs-title">Education and certifications</h2>
         </div>
         <dl class="ledger is-wide">
-          <!-- EDUCATION: add the university, degree and years here, e.g. "BA in Game Design, X University, 2021 to 2025" -->
           <dt>Education</dt>
-          <dd><p>Game Design graduate</p></dd>
+          <dd><p>Game Design, Nişantaşı University, graduated <time datetime="2026">2026</time></p></dd>
           <dt>Certifications</dt>
           <dd>
             <ul class="certs">
@@ -1211,7 +1253,7 @@
         <div class="closing-fit"><p class="closing">Let's build <span>something.</span></p></div>
         <div class="two-col">
           <div class="prose">
-            <p>Open to Unity developer and gameplay programmer roles. The fastest way to reach me is email or LinkedIn.</p>
+            <p>Based in Istanbul and open to Unity developer and gameplay programmer roles. The fastest way to reach me is email or LinkedIn.</p>
           </div>
           <dl class="ledger">
             <dt>Email</dt><dd><a href="mailto:sabanulkuseven56@gmail.com">sabanulkuseven56@gmail.com</a></dd>
@@ -1229,7 +1271,7 @@
     <div class="wrap">
       <p>© 2026 Şaban Ülküseven</p>
       <p>Unity Developer &amp; Gameplay Programmer | C#</p>
-      <button type="button" class="text-btn js-only" data-print>Save this page as a PDF résumé</button>
+      <a class="text-btn" href="Saban-Ulkuseven-CV.pdf" download>Download CV (PDF)</a>
     </div>
   </footer>
 
@@ -1260,11 +1302,6 @@
       }, { rootMargin: '-45% 0px -50% 0px' });
       document.querySelectorAll('main > section[id]').forEach(function (s) { spy.observe(s); });
     }
-
-    /* ---------- Save as PDF: the print stylesheet turns the page into a one-column résumé ---------- */
-    document.querySelectorAll('[data-print]').forEach(function (b) {
-      b.addEventListener('click', function () { window.print(); });
-    });
 
     /* ---------- Trailer: play inside the page on click; without JS the link opens YouTube ---------- */
     var trailer = byId('ptzTrailer');
