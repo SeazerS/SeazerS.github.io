@@ -52,7 +52,7 @@
         "@id": "#person",
         "name": "Şaban Ülküseven",
         "jobTitle": "Unity Developer & Gameplay Programmer",
-        "description": "Game Design graduate and Unity developer focused on gameplay programming in C#.",
+        "description": "Digital Game Design graduate and Unity developer focused on gameplay programming in C#.",
         "email": "mailto:sabanulkuseven56@gmail.com",
         "sameAs": [
           "https://www.linkedin.com/in/%C5%9Faban-%C3%BClk%C3%BCseven-05035a369",
@@ -62,7 +62,7 @@
         ],
         "address": { "@type": "PostalAddress", "addressLocality": "Istanbul", "addressCountry": "TR" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Nişantaşı University" },
-        "knowsLanguage": ["tr", "en"],
+        "knowsLanguage": ["tr", "en", "es"],
         "knowsAbout": [
           "Unity",
           "C#",
@@ -391,6 +391,8 @@
     }
     .project-grid.is-cover { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .project-head.is-featured + .project-grid { align-items: center; }
+    .job-title { font-size: clamp(34px, 4vw, 52px); }
+    .job-lede { margin: 18px 0 26px; max-width: 62ch; color: var(--ink); font-size: 18.5px; }
     .tagline { font-size: clamp(25px, 2.7vw, 36px); line-height: 1.08; text-wrap: balance; }
     .tagline + .lede { margin-top: 14px; }
     .project-copy .cta { margin-top: 22px; }
@@ -588,7 +590,10 @@
 
       /* Two pages: header, summary and skills, then straight into the projects; education and certifications close it */
       main { display: flex; flex-direction: column; }
+      #experience { order: 1; }
       #skills { order: 2; }
+      .job-title { font-size: 13pt; text-transform: none; }
+      .job-lede { margin: 3pt 0 4pt; max-width: none; font-size: 10pt; }
       #projects { order: 3; }
       #certifications { order: 4; }
       .project-head, .play > .is-core { break-inside: avoid; }
@@ -675,7 +680,7 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#summary">Summary</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#certifications">Certifications</a></li>
@@ -775,17 +780,46 @@
         </div>
         <div class="two-col">
           <div class="prose">
-            <p>Game Design graduate (Nişantaşı University, 2026) and <strong>Unity developer focused on gameplay programming in C#</strong>. I have built three games solo and wrote their gameplay systems myself: the <strong>Echo Protocol record-and-replay mechanic, wave spawning and night difficulty</strong> for <a href="#protectthezone">Protect The Zone</a>, a first-person zombie defense shooter; a <strong>custom object pool, physics and scoring</strong> for a 2D endless runner; and <strong>interaction and object-control systems</strong> for a 3D educational game.</p>
+            <p>Digital Game Design graduate (Nişantaşı University, 2026) and <strong>Unity developer focused on gameplay programming in C#</strong>. During my internship at NevGame I wrote the <strong>companion AI and survival systems</strong> for <a href="#experience">ColdWay</a>, a 3D survival game made by a team of four. I have also built three games solo and wrote their gameplay systems myself: the <strong>Echo Protocol record-and-replay mechanic, wave spawning and night difficulty</strong> for <a href="#protectthezone">Protect The Zone</a>, a first-person zombie defense shooter; a <strong>custom object pool, physics and scoring</strong> for a 2D endless runner; and <strong>interaction and object-control systems</strong> for a 3D educational game.</p>
             <p>Game design, level design and Blender 3D modeling are supporting skills that I use in my own games.</p>
           </div>
           <dl class="ledger">
             <dt>Works with</dt><dd>Unity and C#</dd>
+            <dt>Experience</dt><dd>Game Developer Intern at NevGame, 2026</dd>
             <dt>Games</dt><dd>3, built solo. Protect The Zone and Energy Hunter are live on itch.io.</dd>
-            <dt>Education</dt><dd>Game Design, Nişantaşı University, 2026</dd>
-            <dt>Languages</dt><dd>Turkish (native), English (intermediate)</dd>
+            <dt>Education</dt><dd>B.Sc. Digital Game Design, Nişantaşı University, 2026</dd>
+            <dt>Languages</dt><dd>Turkish (native), English (B1–B2), Spanish (basic)</dd>
             <dt>Certificates</dt><dd>4, including Unity Junior Programmer (2026)</dd>
           </dl>
         </div>
+      </div>
+    </section>
+
+    <!-- ========================= EXPERIENCE =========================
+         ColdWay: no images, links or code here on purpose, they cannot be shared yet. -->
+    <section id="experience" class="section" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="exp-title">Experience</h2>
+        </div>
+        <article aria-labelledby="nev-title">
+          <header class="project-head">
+            <h3 id="nev-title" class="job-title">Game Developer Intern</h3>
+            <p class="project-status"><time datetime="2026-02">February 2026</time> – <time datetime="2026-06">June 2026</time></p>
+            <p class="project-kicker">NevGame, Istanbul. Four-person intern team, Unity and C#</p>
+          </header>
+          <p class="job-lede">I worked on ColdWay, a 3D survival game where the player manages resources and threats in a hostile, frozen environment. I wrote the companion dog and most of the gameplay code around it.</p>
+          <dl class="ledger is-wide">
+            <dt class="is-core">Companion AI</dt>
+            <dd><p>A dog that senses environmental hazards and reacts to warn the player.</p></dd>
+            <dt>Survival systems</dt>
+            <dd><p>Zone-based temperature, a dynamic storm and weather event system, and a fire-lighting mechanic with several phases.</p></dd>
+            <dt>Architecture and pipeline</dt>
+            <dd><p>Contributed to the project's technical architecture and level design, and worked as the bridge between programming and art, including automated asset imports.</p></dd>
+            <dt>Status</dt>
+            <dd><p>Most of the game is built and development is on hold, so there is no public build to show yet.</p></dd>
+          </dl>
+        </article>
       </div>
     </section>
 
@@ -794,7 +828,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="projects-title">Projects</h2>
-          <p>Three games. I designed and programmed each one myself.</p>
+          <p>Three solo games. I designed and programmed each one myself.</p>
         </div>
 
         <!-- Protect The Zone (released on itch.io, 22 December 2026)
@@ -1012,6 +1046,8 @@
             <dl class="ledger is-wide">
               <dt>Object pooling</dt>
               <dd><p>One pool per prefab. Obstacles and environment pieces are reused instead of created and destroyed, and each world object returns itself to the pool once it falls behind the camera.</p></dd>
+              <dt>World generation</dt>
+              <dd><p>The world is generated procedurally, and the difficulty scales as the run goes on.</p></dd>
               <dt>Physics and scoring</dt>
               <dd><p>Both written from scratch for the core runner loop.</p></dd>
             </dl>
@@ -1149,7 +1185,7 @@
                    alt="Energy Hunter cover art: a 3D educational game about finding energy-wasting devices, made in Unity">
             </div>
             <div class="project-copy">
-              <p class="lede">Players explore a home and a school to find the devices that waste energy, with a robot companion as their guide.</p>
+              <p class="lede">Players explore a home and a school to find and switch off 25 devices that waste energy, with a robot companion as their guide.</p>
               <div class="cta">
                 <a class="btn" href="https://winterap.itch.io/energy-hunter" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>
@@ -1168,9 +1204,11 @@
             <h4>Under the hood</h4>
             <dl class="ledger is-wide">
               <dt>Interaction system</dt>
-              <dd><p>Each device opens its own contextual popup when the player interacts with it. The interaction logic and the object-control systems are written from scratch in C#.</p></dd>
+              <dd><p>Proximity triggers detect the player, and each device opens its own contextual popup. The interaction logic and the object-control systems are written from scratch in C#.</p></dd>
               <dt>Level progression</dt>
               <dd><p>Two levels, Home and School, with more devices in the second. A level is complete when every energy-wasting device is found.</p></dd>
+              <dt>Audio</dt>
+              <dd><p>An AudioManager driven by C# events.</p></dd>
               <dt>Run tracking</dt>
               <dd><p>No time limit, but the completion time of each run is recorded.</p></dd>
             </dl>
@@ -1189,17 +1227,17 @@
           <dt>Core</dt>
           <dd><p>Unity, C#, object-oriented programming (OOP), gameplay programming</p></dd>
           <dt>Gameplay systems</dt>
-          <dd><p>Wave spawning and difficulty scaling, record and replay (Echo Protocol), object pooling, interaction systems, scoring, game physics</p></dd>
-          <dt>Unity features<small>All used in Protect The Zone</small></dt>
-          <dd><p>NavMesh agents, coroutines, line-of-sight checks (Physics.Linecast), TextMeshPro and Unity UI, PlayerPrefs save data, C# events, localization</p></dd>
+          <dd><p>Wave spawning and difficulty scaling, record and replay (Echo Protocol), companion AI, object pooling, interaction systems, scoring, game physics</p></dd>
+          <dt>Unity and C#</dt>
+          <dd><p>NavMesh agents, coroutines, line-of-sight checks (Physics.Linecast), TextMeshPro and Unity UI, C# events and delegates, ScriptableObject, state machines (FSM), PlayerPrefs save data, localization</p></dd>
           <dt>Builds and publishing</dt>
-          <dd><p>WebGL and desktop builds, itch.io releases</p></dd>
+          <dd><p>WebGL, mobile and desktop builds, itch.io releases</p></dd>
           <dt>Tools</dt>
-          <dd><p>Unity Editor, GitHub, Blender</p></dd>
+          <dd><p>Unity Profiler, occlusion culling, Git and GitHub, Blender</p></dd>
           <dt>Supporting</dt>
           <dd><p>Game design, level design, 3D modeling, UI/UX. <a href="https://seazer.artstation.com" target="_blank" rel="noopener noreferrer">3D work on ArtStation<span class="visually-hidden"> (opens in a new tab)</span></a></p></dd>
           <dt>Languages</dt>
-          <dd><p>Turkish (native), English (intermediate, conversational)</p></dd>
+          <dd><p>Turkish (native), English (intermediate, B1–B2), Spanish (basic)</p></dd>
           <dt>Ways of working</dt>
           <dd><p>Communication, teamwork, problem solving, self-learning, adaptability</p></dd>
         </dl>
@@ -1214,7 +1252,7 @@
         </div>
         <dl class="ledger is-wide">
           <dt>Education</dt>
-          <dd><p>Game Design, Nişantaşı University, graduated <time datetime="2026">2026</time></p></dd>
+          <dd><p>B.Sc. Digital Game Design, Nişantaşı University, 2022–2026</p></dd>
           <dt>Certifications</dt>
           <dd>
             <ul class="certs">
