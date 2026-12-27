@@ -424,8 +424,9 @@
       content: attr(data-title); padding: 16px; text-align: center;
       font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 4vw, 48px); line-height: .95; color: #66758A;
     }
-    .media img, .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .media img, .media iframe, .media video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .media img { object-fit: cover; }
+    .media video { object-fit: contain; background: #000; }
     .media img.is-missing { display: none; }
     .trailer {
       position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
@@ -844,7 +845,7 @@
 
           <div class="project-grid">
             <div class="media">
-              <a class="trailer" id="ptzTrailer" data-yt="Ui9MmBI2FuY" href="https://www.youtube.com/watch?v=Ui9MmBI2FuY" target="_blank" rel="noopener noreferrer">
+              <a class="trailer" id="ptzTrailer" data-title="Protect The Zone trailer" data-yt="Ui9MmBI2FuY" href="https://www.youtube.com/watch?v=Ui9MmBI2FuY" target="_blank" rel="noopener noreferrer">
                 <img src="https://i.ytimg.com/vi/Ui9MmBI2FuY/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                 <span class="trailer-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg></span>
                 <span class="trailer-label">Watch the trailer<span class="visually-hidden"> of Protect The Zone</span></span>
@@ -1014,14 +1015,18 @@
             <p class="project-kicker">2D arcade runner, built solo in Unity and C#</p>
           </header>
 
-          <div class="project-grid is-cover">
-            <div class="media is-cover" data-title="Endless Runner">
-              <img src="endless_runner_cover.png" width="1280" height="800" loading="lazy" decoding="async"
-                   alt="Endless Runner cover art, an illustration rather than a gameplay screenshot: a cartoon caveman carrying a stone axe runs across a stone-brick path at dusk inside a glowing orange power-up ring, collecting gold coins, with palm trees, purple mountains and a smoking volcano behind him">
+          <div class="project-grid">
+            <!-- TRAILER: endless_runner_trailer.mp4 and endless_runner_poster.jpg sit next to this file in the repository -->
+            <div class="media">
+              <a class="trailer" id="erTrailer" data-title="Endless Runner trailer" href="endless_runner_trailer.mp4">
+                <img src="endless_runner_poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <span class="trailer-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg></span>
+                <span class="trailer-label">Watch the before and after<span class="visually-hidden"> trailer of Endless Runner</span></span>
+              </a>
             </div>
             <div class="project-copy">
-              <p class="lede">An endless runner spawns obstacles and environment pieces without end, so I built the spawning on a custom object pool.</p>
-              <p class="note">New version out now, with a renewed in-game shop and refreshed visuals.</p>
+              <p class="tagline">Same caveman. New game.</p>
+              <p class="lede">Run, jump and smash through a Stone Age world that speeds up level by level. The 2026 update redrew the visuals and interface and added a shop and a day-to-night cycle.</p>
               <div class="cta">
                 <a class="btn" href="https://winterap.itch.io/endless-runner-2d-arcade-game" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>
@@ -1043,6 +1048,8 @@
               <dd><p>One pool per prefab. Obstacles and environment pieces are reused instead of created and destroyed, and each world object returns itself to the pool once it falls behind the camera.</p></dd>
               <dt>World generation</dt>
               <dd><p>The world is generated procedurally, and the difficulty scales as the run goes on.</p></dd>
+              <dt>Shop</dt>
+              <dd><p>Coins collected on the run buy upgrades, boosts and new looks, such as weapons and trails.</p></dd>
               <dt>Physics and scoring</dt>
               <dd><p>Both written from scratch for the core runner loop.</p></dd>
             </dl>
@@ -1336,11 +1343,10 @@
       document.querySelectorAll('main > section[id]').forEach(function (s) { spy.observe(s); });
     }
 
-    /* ---------- Trailer: play inside the page on click; without JS the link opens YouTube ---------- */
-    var trailer = byId('ptzTrailer');
-    if (trailer) {
+    /* ---------- Trailers: play inside the page on click; without JS the links open the video ---------- */
+    document.querySelectorAll('.trailer').forEach(function (trailer) {
       var ytId = trailer.getAttribute('data-yt'), thumb = trailer.querySelector('img');
-      if (thumb) {
+      if (ytId && thumb) {
         // Use the sharper thumbnail when YouTube has one (it answers with a 120px placeholder when it does not)
         var hi = new Image();
         hi.onload = function () { if (hi.naturalWidth >= 640) thumb.src = hi.src; };
@@ -1349,15 +1355,24 @@
       trailer.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
         e.preventDefault();
-        var frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0';
-        frame.title = 'Protect The Zone trailer';
-        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        trailer.parentNode.replaceChild(frame, trailer);
-        frame.focus();
+        var player;
+        if (ytId) {
+          player = document.createElement('iframe');
+          player.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0';
+          player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          player.allowFullscreen = true;
+        } else {
+          player = document.createElement('video');
+          player.src = trailer.getAttribute('href');
+          player.controls = true; player.playsInline = true; player.autoplay = true;
+          player.tabIndex = 0;
+          if (thumb) player.poster = thumb.src;
+        }
+        player.title = trailer.getAttribute('data-title');
+        trailer.parentNode.replaceChild(player, trailer);
+        player.focus();
       });
-    }
+    });
 
     /* ---------- Small screens: start with the code folded (it stays open when JS is off) ---------- */
     if (window.matchMedia('(max-width: 720px)').matches) {
